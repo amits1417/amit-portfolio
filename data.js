@@ -8,8 +8,8 @@
 //   https://...jpg   image link            assets/...   image in this site
 //   media:<id>       image uploaded from the admin panel
 window.DEFAULT_DATA = {
-    updated: 1798569325840,
-    settings: {"available": "Available · Surat or Remote", "cv": "assets/Amit_Sharma_CV.pdf?v=3", "email": "amits1417@gmail.com", "location": "Surat, India", "name": "Amit Sharma", "phone": "+91 88664 14870", "role": "AI Video Editor", "showreel": {"poster": "assets/showreel_cover.jpg", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/Amit%20Sharma%20(AI%20Avtar%20introduction).mp4", "title": "AI Avatar Introduction"}, "stats": [{"l": "videos", "n": "500+"}, {"l": "AI tools", "n": "15+"}, {"l": "channels", "n": "4"}, {"l": "years", "n": "4+"}], "tags": "AI videos · Explainers · Ads · Reels", "whatsapp": "918866414870"},
+    updated: 1798571713393,
+    settings: {"available": "Available · Surat or Remote", "cv": "assets/Amit_Sharma_CV.pdf?v=4", "linkedin": "https://www.linkedin.com/in/amits1417", "email": "amits1417@gmail.com", "location": "Surat, India", "name": "Amit Sharma", "phone": "+91 88664 14870", "role": "AI Video Editor", "showreel": {"poster": "assets/showreel_cover.jpg", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/Amit%20Sharma%20(AI%20Avtar%20introduction).mp4", "title": "AI Avatar Introduction"}, "stats": [{"l": "videos", "n": "500+"}, {"l": "AI tools", "n": "15+"}, {"l": "channels", "n": "4"}, {"l": "years", "n": "4+"}], "tags": "AI videos · Explainers · Ads · Reels", "whatsapp": "918866414870"},
     stores: [
       {"n": "Arinthra", "u": "https://arinthra.com/"},
       {"n": "House of Silk", "u": "https://houseofsilk.in/"},
