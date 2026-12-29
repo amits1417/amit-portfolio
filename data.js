@@ -8,8 +8,13 @@
 //   https://...jpg   image link            assets/...   image in this site
 //   media:<id>       image uploaded from the admin panel
 window.DEFAULT_DATA = {
-    updated: 1798567600141,
-    settings: {"available": "Available · Surat or Remote", "cv": "assets/Amit_Sharma_CV.pdf", "email": "amits1417@gmail.com", "location": "Surat, India", "name": "Amit Sharma", "phone": "+91 88664 14870", "role": "AI Video Editor", "showreel": {"poster": "assets/showreel_cover.jpg", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/Amit%20Sharma%20(AI%20Avtar%20introduction).mp4", "title": "AI Avatar Introduction"}, "stats": [{"l": "videos", "n": "500+"}, {"l": "AI tools", "n": "15+"}, {"l": "channels", "n": "4"}, {"l": "years", "n": "4+"}], "tags": "AI videos · Explainers · Ads · Reels", "whatsapp": "918866414870"},
+    updated: 1798568570834,
+    settings: {"available": "Available · Surat or Remote", "cv": "assets/Amit_Sharma_CV.pdf?v=2", "email": "amits1417@gmail.com", "location": "Surat, India", "name": "Amit Sharma", "phone": "+91 88664 14870", "role": "AI Video Editor", "showreel": {"poster": "assets/showreel_cover.jpg", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/Amit%20Sharma%20(AI%20Avtar%20introduction).mp4", "title": "AI Avatar Introduction"}, "stats": [{"l": "videos", "n": "500+"}, {"l": "AI tools", "n": "15+"}, {"l": "channels", "n": "4"}, {"l": "years", "n": "4+"}], "tags": "AI videos · Explainers · Ads · Reels", "whatsapp": "918866414870"},
+    stores: [
+      {"n": "Arinthra", "u": "https://arinthra.com/"},
+      {"n": "House of Silk", "u": "https://houseofsilk.in/"},
+      {"n": "Varnika Designer", "u": "https://varnikadesigner.com/"}
+    ],
     long: [
       {"id": "v_ZYeBE6L94fI", "src": "yt:ZYeBE6L94fI", "ai": true},
       {"ai": true, "id": "v_83O2G6EsLbo", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-83O2G6EsLbo.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-83O2G6EsLbo-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-83O2G6EsLbo.mp4"},

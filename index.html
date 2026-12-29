@@ -143,6 +143,11 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px s
 .more{display:flex;justify-content:center;margin-top:14px}
 .more .btn{width:100%;max-width:320px}
 
+/* live stores */
+.st-sub{color:var(--muted);font-size:15px;margin:-6px 0 14px}
+.stores{display:grid;gap:10px}
+@media (min-width:760px){.stores{grid-template-columns:repeat(3,1fr);gap:16px}}
+
 /* skills — old-site style */
 .skills{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .sk-grid{display:grid;gap:12px}
@@ -345,6 +350,11 @@ header,.menu{background:var(--glass-strong)}
         <div class="sh"><h2>Landscape videos</h2></div>
         <div class="grid-long" id="g-long"></div>
       </div>
+      <div class="block" id="b-stores">
+        <div class="sh"><h2>Live stores I work on</h2></div>
+        <p class="st-sub">AI product photos, videos and Meta Ads for three online saree stores.</p>
+        <div class="stores" id="g-stores"></div>
+      </div>
       <div class="block" id="b-shorts">
         <div class="sh"><h2>Shorts &amp; reels</h2></div>
         <div class="grid-v" id="g-shorts"></div>
@@ -469,6 +479,9 @@ function render(data){
     $("g-" + cat).innerHTML = lists[cat].map((it,i) => cardHTML(cat, it, i)).join("");
     $("b-" + cat).hidden = !lists[cat].length;
   });
+  const stores = data.stores || window.DEFAULT_DATA.stores || [];
+  $("b-stores").hidden = !stores.length;
+  $("g-stores").innerHTML = stores.map(x => `<a class="way" href="${esc(x.u)}" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"/></svg></span><div><b>${esc(x.n)}</b><small>${esc(String(x.u).replace(/^https?:\/\/|\/$/g, ""))}</small></div><span class="arr">↗</span></a>`).join("");
   lists.graphics = (data.graphics || []).filter(x => !x.hidden);
   $("c-graphics").textContent = lists.graphics.length;
   $("b-graphics").hidden = !lists.graphics.length;
