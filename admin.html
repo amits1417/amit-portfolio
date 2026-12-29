@@ -280,7 +280,7 @@ function compress(file, max = 1400, q = .82){
 const ratioOf = src => new Promise(res => { const i = new Image(); i.onload = () => res(+(i.height / i.width).toFixed(3)); i.onerror = () => res(1); i.src = src; });
 
 /* ---------------- views ---------------- */
-const TABS = [["long","Landscape"],["shorts","Shorts"],["graphics","Graphics"],["skills","Skills"],["profile","Profile"]];
+const TABS = [["long","Landscape"],["shorts","Shorts"],["graphics","Graphics"],["skills","Skills"],["profile","Profile"],["design","Design"]];
 const I = {
   up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 15 6-6 6 6"/></svg>',
   down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>',
@@ -292,7 +292,7 @@ function render(){
   $("tabs").innerHTML = TABS.map(([k,n]) => `<button class="tab${k === tab ? " on" : ""}" data-tab="${k}">${n}${data[k] && k !== "skills" ? `<em>${data[k].length}</em>` : ""}</button>`).join("");
   const v = $("view");
   v.innerHTML = (demo ? `<div class="banner">Preview mode: changes stay on this device. Use “Preview” to see them on the site. Log in to publish.</div><div style="height:14px"></div>` : (!published ? `<div class="banner">Nothing published yet — this is the default content. Press “Save &amp; publish” once to put it live.</div><div style="height:14px"></div>` : ""))
-    + (tab === "skills" ? skillsView() : tab === "profile" ? profileView() : listView(tab));
+    + (tab === "skills" ? skillsView() : tab === "profile" ? profileView() : tab === "design" ? designView() : listView(tab));
   hydrate();
 }
 function listView(cat){
@@ -356,6 +356,19 @@ function profileView(){
     <div class="panel"><h2>Admin password</h2><button class="btn sm" data-act="pw">Change password</button></div>`;
 }
 
+const DESIGNS = [["cinema","Cinema","New design. Full-screen showreel, made for phones first.","index.html"],["classic","Classic","The earlier design with glass cards and the 3D play button.","classic.html"]];
+function designView(){
+  const now = data.settings.design === "classic" ? "classic" : "cinema", live = published?.settings?.design === "classic" ? "classic" : "cinema";
+  return `<p class="hint">Choose a design, then press “Save &amp; publish”. Videos, text and links stay the same in both.</p><div class="fgrid two">${DESIGNS.map(([k,n,t,u]) => `
+    <div class="panel"${k === now ? ' style="border-color:var(--accent)"' : ""}>
+      <h2>${n}${k === live ? '<span class="pill ok">Live now</span>' : k === now ? '<span class="pill dirty">Chosen, not published</span>' : ""}</h2>
+      <img src="assets/design-${k}.jpg" alt="${n} design" style="display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px">
+      <p class="small muted" style="margin:10px 0 12px">${t}</p>
+      <div class="row"><button class="btn sm${k === now ? "" : " pri"}" data-act="design" data-d="${k}" ${k === now ? "disabled" : ""}>${k === now ? "Selected" : "Use this design"}</button>
+      <a class="btn sm" href="${u}?view" target="_blank" rel="noopener">See it</a></div>
+    </div>`).join("")}</div>`;
+}
+
 // load uploaded images inside the admin grid
 const mediaCache = {};
 function hydrate(){
@@ -417,6 +430,7 @@ async function act(a, el = {dataset:{}}){
     inp.onchange = async () => { if (!inp.files[0]) return; const c = await compress(inp.files[0], 64, .9); t.i = c.src; changed(true); };
     inp.click();
   }
+  else if (a === "design"){ data.settings.design = d.d; changed(true); toast("Chosen. Press Save & publish to make it live."); }
   else if (a === "pw"){
     const p1 = prompt("New admin password (at least 4 characters):"); if (p1 === null) return;
     if (p1.length < 4) return toast("Too short — use at least 4 characters.", true);

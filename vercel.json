@@ -14,7 +14,7 @@
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     },
     {
-      "source": "/(|index|admin|config.js|data.js)",
+      "source": "/(|index|classic|admin|config.js|data.js)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
     },
     {

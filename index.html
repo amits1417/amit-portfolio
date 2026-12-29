@@ -12,14 +12,15 @@
 <meta property="og:image:height" content="630">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.amitsharmavisuals.com/">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://i.ytimg.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem("as-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("as-theme-a");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
 :root{
   --bg:#0a0a0b; --bg-2:#101012; --card:#151518; --card-2:#1c1c20;
@@ -45,12 +46,6 @@
   --frame:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.45) 42%,rgba(255,255,255,.75)); --shine:rgba(255,255,255,.9);
   color-scheme:light;
 }
-/* fixed, static colour field behind everything (cheap: gradients only, nothing moves) */
-html{background:var(--bg)}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(42% 32% at 88% 6%,var(--blob1),transparent 72%),
-             radial-gradient(38% 30% at 6% 34%,var(--blob2),transparent 72%),
-             radial-gradient(46% 36% at 72% 88%,var(--blob3),transparent 72%)}
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 8px)}
@@ -247,44 +242,174 @@ dialog::backdrop{background:rgba(5,5,7,.95)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 
-/* frosted glass — last so it wins; only a few surfaces blur, so scrolling stays smooth */
-header,.menu,.stats,.sk-card,.way,.ai-note,.avail{background:var(--glass);border-color:var(--glass-line);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
-header,.menu{background:var(--glass-strong)}
-.skills{background:color-mix(in srgb,var(--bg-2) 35%,transparent);border-color:var(--glass-line)}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-  header,.menu,.stats,.sk-card,.way,.ai-note,.avail{background:var(--glass-strong)}
-}
-/* glass frames around the work: frosted edge + shine line; no blur on the frames themselves, so 40 cards still scroll smoothly */
-.card,.reel{padding:5px;background:var(--frame);border-color:var(--glass-line);box-shadow:inset 0 1px 0 var(--shine),0 14px 34px -18px rgba(0,0,0,.55)}
-.card .thumb,.reel video{border-radius:calc(var(--r) - 5px)}
-.gfx .card .thumb{border-radius:6px}
-.badge-play{background:rgba(12,12,16,.38);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.badge-play svg{color:#fff}
-.chip-dark{background:rgba(12,12,16,.36);border-color:rgba(255,255,255,.24);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%)}
-.btn-ghost,.icon-btn{background:var(--glass);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.lb-x,.lb-nav{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18)}
-@media (min-width:760px){ .reel video{border-radius:15px} }
 
-/* skills, experience and contact: lift a little and glow on hover (on phones: while tapped) */
-.sk-card,.sk-row,.xp li,.way,.logo{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
-.sk-row{border-radius:10px}
-.xp li{position:relative;isolation:isolate}
-.xp li::before{content:"";position:absolute;inset:0 -12px;z-index:-1;border-radius:12px;border:1px solid transparent;transition:background-color .25s ease,box-shadow .25s ease,border-color .25s ease}
-.way{--g:var(--accent)} .way.wa{--g:#25d366}
-@media (hover:hover){
-  .sk-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 16px 38px -14px color-mix(in srgb,var(--c) 60%,transparent),0 0 22px -6px color-mix(in srgb,var(--c) 35%,transparent)}
-  .sk-row:hover{transform:translateY(-2px);background:color-mix(in srgb,var(--b) 10%,transparent)}
-  .sk-row:hover .logo{box-shadow:0 0 16px -2px color-mix(in srgb,var(--b) 70%,transparent)}
-  .xp li:hover{transform:translateY(-3px)}
-  .xp li:hover::before{background:var(--glass);border-color:var(--glass-line);box-shadow:0 12px 30px -12px color-mix(in srgb,var(--ai1) 60%,transparent),0 0 18px -6px color-mix(in srgb,var(--ai2) 40%,transparent)}
-  .way:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--g) 55%,transparent);box-shadow:0 14px 32px -12px color-mix(in srgb,var(--g) 60%,transparent),0 0 20px -6px color-mix(in srgb,var(--g) 40%,transparent)}
+.st-row{margin-top:52px}
+@media(min-width:1060px){.st-row{grid-column:1/-1;order:3;margin-top:24px}}
+html{background:var(--bg)}
+[hidden]{display:none!important}
+.card,.reel{box-shadow:none}
+.segs{display:none}
+.sk-head{color:var(--text)}
+.sk-row+.sk-row{border-top:0}
+.ai-tag{background:rgba(10,12,16,.72);font-weight:600;letter-spacing:.02em;font-size:11px;bottom:9px;padding:3px 7px;border-radius:4px}
+.badge-play{opacity:0;transition:opacity .2s}
+.card:hover .badge-play,.card:focus-visible .badge-play{opacity:1}
+@media(hover:none){.badge-play{opacity:1;width:28px;height:28px}}
+.st-sub{max-width:60ch}
+.btn-wa{background:var(--accent);color:var(--on)}
+.btn-primary{background:var(--accent);color:var(--on)}
+.about-cta{margin-top:22px}
+.now{background:none;color:var(--accent);padding:0;margin-left:8px;text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.count{background:none;color:var(--muted);padding:0;font-size:15px}
+.xp time{font-size:14px;color:var(--muted)}.xp .org{font-size:15px}.xp h3{font-size:17px}
+.edu{font-size:15px}.stat span,.way small{font-size:13px}
+.more{margin-top:22px}
+.grid-long.cut>.card:nth-child(n+6){display:none}
+.grid-v.cut>.card:nth-child(n+7){display:none}
+.logo b{color:var(--text)}
+[data-theme="light"] .logo img[src*="soft_19"],[data-theme="light"] .logo img[src*="/x/ffffff"]{filter:brightness(0)}
+[data-theme="dark"] .logo img[src*="soft_29"]{filter:brightness(0) invert(1)}
+.sk-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+.sk-card{background:none!important;border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;padding:16px 0}
+.sk-head{border:0!important;padding:0 0 8px!important;align-self:start}
+.sk-list{padding:0!important;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:2px 14px}
+.sk-row{padding:5px 0!important}
+@media(min-width:760px){.sk-card{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px}.sk-head{padding-top:9px!important}.sk-list{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}}
+@media(min-width:760px){.grid-v.cut>.card:nth-child(n+7){display:block}.grid-v.cut>.card:nth-child(n+9){display:none}}
+@media(min-width:1060px){.grid-v.cut>.card:nth-child(n+9){display:block}.grid-v.cut>.card:nth-child(n+11){display:none}}
+
+:root{--bg:#0b0c0e;--bg-2:#121417;--card:#121417;--card-2:#1b1e22;--line:rgba(255,255,255,.13);--line-2:rgba(255,255,255,.32);--text:#f4f5f6;--muted:#a9afb7;--faint:#8b929b;--accent:#3d82ff;--on:#fff;--r:0px}
+[data-theme="light"]{--bg:#fff;--bg-2:#f1f2f4;--card:#fff;--card-2:#e8eaed;--line:rgba(0,0,0,.14);--line-2:rgba(0,0,0,.35);--text:#0b0c0e;--muted:#50565e;--faint:#6b727b;--accent:#1a5fe0;--on:#fff}
+body{font-family:Archivo,system-ui,sans-serif}
+h1,h2,.stat b{font-stretch:118%}
+.btn{border-radius:2px}.icon-btn{border-radius:2px}
+header{border-bottom:0}
+.hero{padding:0;position:relative}
+.hero .reel{margin:0;border:0;aspect-ratio:16/9;width:100%}
+.hero .reel-bar{top:12px;bottom:auto;justify-content:flex-end}
+.chip-dark{border-radius:2px}
+.hero-top{padding-top:22px;gap:20px}
+.hero h1{font-size:clamp(40px,8vw,104px);font-weight:700;letter-spacing:-.035em;line-height:.95}
+.what{font-size:clamp(18px,2vw,24px);font-weight:500;margin-top:12px}
+.hero .tags,.where{color:var(--muted);font-size:16px;margin-top:4px}
+.stats{border:0;border-top:1px solid var(--line);border-radius:0;margin-top:26px}
+.stat{text-align:left;padding:18px 0}.stat+.stat{border-left:0}
+.grid-long,.grid-v,.gfx,.gfx-col{gap:6px}
+.card{border:0}.gfx .card{border-radius:0}
+.sh h2{font-size:clamp(26px,3.4vw,42px);font-weight:700}
+.skills{border:0}
+.sk-card{border:0;background:none;border-top:1px solid var(--line-2)}
+.sk-head{border:0;padding:16px 0 6px;font-size:18px}.sk-list{padding:0}.sk-row{padding:7px 0}
+.logo{border-radius:4px}
+.way{border:0;border-top:1px solid var(--line);background:none;padding:16px 0}.way .wi{border-radius:2px;background:var(--card-2);color:var(--text)!important}
+.ways,.stores{gap:0}
+.ai-note{background:none;border:0;padding:0}
+@media(min-width:760px){
+ :root{--max:1500px}
+ .hero .reel{aspect-ratio:auto;height:min(80vh,820px)}
+ .hero .reel::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(5,6,8,.86));pointer-events:none}
+ .hero .reel,.hero .reel video{border-radius:0} .hero-top{position:absolute;left:0;right:0;top:0;height:min(80vh,820px);padding-bottom:38px;color:#fff;pointer-events:none;align-items:flex-end}
+ .hero-top a{pointer-events:auto}
+ .hero .tags,.where{color:rgba(255,255,255,.8)}
+ .hero-top .btn-ghost{border-color:rgba(255,255,255,.6)}
+ .stats{border-top:0;margin-top:8px}
+ .stat{padding:22px 0}.stat b{font-size:46px}.stat span{font-size:15px}
+ .stores{gap:0 28px}
+ .grid-long.cut>.card:nth-child(n+6){display:block}.grid-long.cut>.card:nth-child(n+7){display:none}
 }
-@media (hover:none){
-  .sk-card:active{transform:translateY(-3px);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 14px 32px -14px color-mix(in srgb,var(--c) 60%,transparent)}
-  .xp li:active{transform:translateY(-2px)}
-  .xp li:active::before{background:var(--glass);border-color:var(--glass-line);box-shadow:0 10px 26px -12px color-mix(in srgb,var(--ai1) 60%,transparent)}
-  .way:active{transform:translateY(-2px);border-color:color-mix(in srgb,var(--g) 55%,transparent);box-shadow:0 12px 28px -12px color-mix(in srgb,var(--g) 60%,transparent)}
+@media(min-width:1060px){
+ .grid-long{grid-template-columns:repeat(6,1fr)}.grid-long .card{grid-column:span 2}.grid-long .card:nth-child(-n+2){grid-column:span 3}
+ .grid-long.cut>.card:nth-child(n+7){display:block}.grid-long.cut>.card:nth-child(n+9){display:none}
 }
+
+.bar,.only-m{display:none}
+@media(max-width:759px){
+ html{scroll-padding-top:64px}
+ html:has(dialog[open]){overflow:hidden}
+ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}
+ .only-m{display:inline-flex}.hero-cta .btn-wa,header .btn,.menu-btn,.menu{display:none!important}
+ a,button{touch-action:manipulation}
+ .card,.btn,.way{transition:transform .15s}.card:active,.btn:active,.way:active{transform:scale(.975)!important}
+ /* header floats over the showreel, turns solid once you scroll */
+ header{margin-bottom:calc(-58px - env(safe-area-inset-top));transition:background .25s}
+ .at-top header{background:linear-gradient(rgba(5,6,8,.7),transparent);color:#fff}
+ .at-top header .logo-light{display:block!important}.at-top header .logo-dark{display:none!important}
+ .at-top header .icon-btn{border-color:rgba(255,255,255,.4)}
+ header .icon-btn{width:44px;height:44px}
+ /* first screen */
+ .hero .reel{aspect-ratio:auto;height:calc(100svh - 62px - env(safe-area-inset-bottom));min-height:500px;max-height:900px}
+ .hero .reel::after{content:"";position:absolute;inset:38% 0 0;background:linear-gradient(transparent,rgba(5,6,8,.78) 52%,#050608);pointer-events:none}
+ .hero .reel-bar{top:calc(66px + env(safe-area-inset-top));right:16px;left:auto}.hero .reel-bar>:first-child{display:none}.hero .reel-bar button{min-height:44px}
+ .hero-top{position:absolute;left:0;right:0;top:0;height:calc(100svh - 62px - env(safe-area-inset-bottom));min-height:500px;max-height:900px;padding-bottom:22px;justify-content:flex-end;color:#fff;pointer-events:none;gap:18px}
+ .hero-top a,.hero-top button{pointer-events:auto}
+ .hero h1{font-size:clamp(60px,20.5vw,104px);line-height:.86;font-stretch:112%;width:min-content;letter-spacing:-.045em}
+ .what{font-size:19px;line-height:1.25;margin-top:16px}
+ .hero .tags,.where{color:rgba(255,255,255,.82);font-size:15px}
+ .hero-cta .btn{min-height:52px;font-size:16px;padding:0 10px}.hero-top .btn-ghost{border-color:rgba(255,255,255,.55)}
+ .hero-cta .only-m{background:#fff;color:#0b0c0e}
+ .stats{margin-top:0;border:0}.stat{padding:22px 0 6px}.stat b{font-size:27px}
+ /* work runs edge to edge */
+ #work{padding-top:34px!important}.block+.block{margin-top:52px}
+ .sh h2{font-size:32px;line-height:1.05}
+ .grid-long,.grid-v,.gfx{margin-inline:calc(-1*var(--pad))}
+ .grid-long{gap:4px}.grid-v,.gfx,.gfx-col{gap:3px}
+ .badge-play{opacity:1;width:44px;height:44px;right:10px;bottom:10px;background:rgba(5,6,8,.55);border:0;-webkit-backdrop-filter:none;backdrop-filter:none}.badge-play svg{width:16px;height:16px;color:#fff}
+ .grid-v .badge-play{width:34px;height:34px;right:7px;bottom:7px}
+ .more .btn{max-width:none;min-height:52px;font-size:16px}
+ .stores .way{min-height:64px}
+ /* skills as short chips instead of a long list */
+ .sk-list{display:flex;flex-wrap:wrap;gap:8px}.sk-row{padding:0 12px 0 7px!important;min-height:38px;border:1px solid var(--line);border-radius:3px;gap:7px;width:auto}
+ .sk-row+.sk-row{border-top:1px solid var(--line)}
+ .sk-row .logo{width:24px;height:24px;background:none}.sk-row .logo img{width:19px;height:19px}.sk-name{font-size:14.5px;overflow:visible}
+ .xp li{grid-template-columns:1fr;padding:16px 0}.xp time{grid-row:auto;grid-column:auto;order:3}
+ .about-cta{width:100%;min-height:52px}
+ .way{min-height:72px}.way b{font-size:17px}.way .wi{width:44px;height:44px}
+ footer{padding-bottom:24px}.foot a{padding:12px 0}
+ /* thumb menu */
+ .bar{position:fixed;z-index:48;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr) 1.25fr;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+ .bar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:62px;font-size:12px;font-weight:600;color:var(--muted)}
+ .bar svg{width:22px;height:22px}.bar a.on{color:var(--text)}.bar a.on svg{color:var(--accent)}
+ .bar .go{background:var(--accent);color:#fff}
+ /* viewer: reels fill the phone, swipe up for the next one */
+ .lb{padding:0}.lb-stage{height:100%;justify-content:center;gap:0}.lb-media{border-radius:0}
+ .lb-media.v{width:100%;height:100dvh;max-height:none;aspect-ratio:auto;touch-action:none}.lb-media.v video{object-fit:contain;animation:lbin .25s ease-out}
+ @keyframes lbin{from{transform:translateY(var(--from,0))}to{transform:none}}
+ .lb-media.img{padding:0 8px;max-height:80dvh}.lb-media.img img{max-height:80dvh}
+ .lb-cap{position:absolute;top:calc(24px + env(safe-area-inset-top));left:16px;color:#fff;font-size:14px;text-shadow:0 1px 4px #000}
+ .lb-media.v+.lb-cap::after{content:" · swipe up for next"}
+ .lb-x{z-index:2;background:rgba(5,6,8,.6)}
+ .lb:has(.lb-media.v) .lb-nav{display:none}
+}
+/* cinema on the phone: black bars open like a film, the picture pushes in slowly, titles rise, lights go down around the video in the middle */
+@media(max-width:759px){
+ .hero{overflow:hidden}
+ .hero-top::before,.hero-top::after{content:"";position:absolute;z-index:3;left:0;right:0;height:50%;background:#000;transform:scaleY(0);pointer-events:none}
+ .hero-top::before{top:0;transform-origin:50% 0}.hero-top::after{bottom:0;transform-origin:50% 100%}
+ .card::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .55s ease;pointer-events:none}
+ .dim .card::after{opacity:.58}.dim .card.lit::after{opacity:0}
+ .sh h2{font-size:min(8.8vw,40px);letter-spacing:-.035em}
+ .block+.block{margin-top:76px}
+ .lb-media:not(.v):not(.img)+.lb-cap::after{content:" · turn your phone for full screen"}
+}
+@media(max-width:759px) and (prefers-reduced-motion:no-preference){
+ .hero-top::before,.hero-top::after{animation:bars 1.5s cubic-bezier(.7,0,.15,1) .15s both}
+ .hero .reel video{animation:push 16s ease-out both}
+ .hero h1{animation:title .9s cubic-bezier(.2,.7,.2,1) .95s both}
+ .what,.hero .tags,.where,.hero-cta{animation:title .8s cubic-bezier(.2,.7,.2,1) 1.15s both}
+ @keyframes bars{from{transform:scaleY(1)}45%{transform:scaleY(.36)}60%{transform:scaleY(.36)}to{transform:scaleY(0)}}
+ @keyframes push{from{transform:scale(1.14)}to{transform:none}}
+ @keyframes title{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+}
+/* any touch screen: the page behind stays still while the viewer is open */
+@media(pointer:coarse){html:has(dialog[open]){overflow:hidden}.lb{touch-action:pinch-zoom}}
+/* phone held sideways: the video uses the full height */
+@media(max-height:500px) and (min-width:760px){.lb{padding:0}.lb-stage{height:100%;justify-content:center;gap:0}
+ .lb-media:not(.img){height:100dvh;max-height:none;border-radius:0}.lb-media:not(.v):not(.img){width:auto;max-width:100%}
+ .lb-media.img img{max-height:96dvh}.lb-cap{position:absolute;left:16px;top:14px}}
+@media(min-width:760px) and (max-width:1059px){.ways{gap:0 28px}}
+@media(max-width:340px){.bar a{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.lb-media.v video{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -312,52 +437,28 @@ header,.menu{background:var(--glass-strong)}
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-top">
-        <div class="hero-main">
-          <div class="badges">
-            <span class="role"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.2 6.3L20.5 10.5l-6.3 2.2L12 19l-2.2-6.3L3.5 10.5l6.3-2.2z"/></svg><span data-t="role">AI Video Editor</span></span>
-            <span class="avail"><i></i><span data-t="available">Available · Surat or Remote</span></span>
-          </div>
-          <div class="hero-id">
-            <div>
-              <h1 data-t="name">Amit Sharma</h1>
-              <p class="tags" data-t="tags">AI videos · Explainers · Ads · Reels</p>
-            </div>
-            <canvas class="hero3d" id="hero3d" aria-hidden="true"></canvas>
-          </div>
-        </div>
-        <div class="hero-cta">
-          <a target="_blank" rel="noopener" class="btn btn-wa" data-href="wa">WhatsApp</a>
-          <a target="_blank" rel="noopener" class="btn btn-ghost" data-href="cv">Download CV</a>
-        </div>
-      </div>
-      <div class="reel" id="reel-box">
+  <section class="hero"><div class="reel" id="reel-box">
         <video id="reel" muted loop playsinline preload="metadata"></video>
         <div class="reel-bar">
           <span class="chip-dark"><span class="ai-tag">AI</span><span id="reel-title"></span></span>
           <button class="chip-dark" id="unmute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/></svg><span>Sound</span></button>
         </div>
-      </div>
-      <div class="stats" id="stats"></div>
-    </div>
-  </section>
+      </div><div class="wrap hero-top"><div class="hero-main"><h1 data-t="name">Amit Sharma</h1><p class="what">Video editor and AI content creator</p><p class="tags" data-t="tags"></p><p class="where" data-t="available"></p></div><div class="hero-cta"><button class="btn only-m" id="watch" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Watch reel</button>
+          <a target="_blank" rel="noopener" class="btn btn-wa" data-href="wa">WhatsApp me</a>
+          <a target="_blank" rel="noopener" class="btn btn-ghost" data-href="cv">Download CV</a>
+        </div></div><div class="wrap"><div class="stats" id="stats"></div></div></section>
 
   <section id="work" style="padding-top:28px">
     <div class="wrap">
       <div class="block" id="b-long">
         <div class="sh"><h2>Landscape videos</h2></div>
-        <div class="grid-long" id="g-long"></div>
-      </div>
-      <div class="block" id="b-stores">
-        <div class="sh"><h2>Live stores I work on</h2></div>
-        <p class="st-sub">AI product photos, videos and Meta Ads for three online saree stores.</p>
-        <div class="stores" id="g-stores"></div>
+        <div class="grid-long cut" id="g-long"></div>
+        <div class="more"><button class="btn btn-ghost" data-all="g-long"></button></div>
       </div>
       <div class="block" id="b-shorts">
         <div class="sh"><h2>Shorts &amp; reels</h2></div>
-        <div class="grid-v" id="g-shorts"></div>
+        <div class="grid-v cut" id="g-shorts"></div>
+        <div class="more"><button class="btn btn-ghost" data-all="g-shorts"></button></div>
       </div>
       <div class="block" id="b-graphics">
         <div class="sh"><h2>Graphics</h2><span class="count" id="c-graphics"></span></div>
@@ -382,6 +483,11 @@ header,.menu{background:var(--glass-strong)}
         <p class="edu" data-t="education"></p>
         <a class="btn btn-primary about-cta" target="_blank" rel="noopener" data-href="cv">Download CV
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
+      </div>
+      <div class="st-row" id="b-stores">
+        <div class="sh"><h2>Online stores I work on</h2></div>
+        <p class="st-sub">AI product photos, videos and Meta Ads for three online saree stores.</p>
+        <div class="stores" id="g-stores"></div>
       </div>
       <div id="contact" style="scroll-margin-top:calc(var(--hdr) + 8px)">
         <div class="sh contact-h"><h2>Let's work together</h2></div>
@@ -410,6 +516,8 @@ header,.menu{background:var(--glass-strong)}
     <div class="foot"><span id="copy"></span><a href="#">Back to top ↑</a></div>
   </div>
 </footer>
+
+<nav class="bar" aria-label="Quick menu"><a href="#b-long"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=2 y=5 width=20 height=14 rx=2 /><path d='m10 9 5 3-5 3z'/></svg>Videos</a><a href="#b-shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=6 y=2 width=12 height=20 rx=2 /><path d='m10.500 9 4 3-4 3z'/></svg>Reels</a><a href="#b-graphics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=3 y=3 width=18 height=18 rx=2 /><circle cx=9 cy=9 r=2 /><path d='m21 15-5-5L5 21'/></svg>Graphics</a><a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx=12 cy=8 r=4 /><path d='M4 21a8 8 0 0 1 16 0'/></svg>Contact</a><a class="go" target="_blank" rel="noopener" data-href="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp</a></nav>
 
 <dialog id="lb" aria-label="Media viewer">
   <div class="lb">
@@ -498,6 +606,14 @@ function render(data){
   // the AI note only makes sense when something on the page carries the label
   $("ai-note").hidden = ![...lists.long, ...lists.shorts, ...lists.graphics].some(x => x.ai);
   $("xp").innerHTML =(data.experience || []).map(x => `<li><h3>${esc(x.role)}${x.now ? '<span class="now">Now</span>' : ""}</h3><time>${esc(x.time)}</time><span class="org">${esc(x.org)}</span></li>`).join("");
+  document.querySelectorAll("[data-all]").forEach(b => {
+    const g = $(b.dataset.all), fill = () => { const n = [...g.children].filter(c => !c.offsetWidth).length; b.parentElement.hidden = !n; b.textContent = `View all ${g.children.length}`; };
+    b.onclick = () => { g.classList.remove("cut"); fill(); wire(); };
+    fill();
+  });
+  const hp = $("hero-reels");
+  if (hp) hp.innerHTML = lists.shorts.slice(0, 6).map((it, i) => cardHTML("shorts", it, i)).join("");
+  if (window.heroInit) heroInit();
   wire();
 }
 
@@ -637,21 +753,65 @@ lb.addEventListener("close", () => {
 });
 lb.addEventListener("click", e => { if (e.target.classList.contains("lb")) lb.close(); });
 document.addEventListener("keydown", e => { if (!lb.open || cur.cat === "reel") return; if (e.key === "ArrowRight") openItem(cur.cat, cur.i + 1); if (e.key === "ArrowLeft") openItem(cur.cat, cur.i - 1); });
-let sx = null;
-lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; }, {passive:true});
-lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60 && cur.cat !== "long" && cur.cat !== "reel") openItem(cur.cat, cur.i + (dx < 0 ? 1 : -1)); sx = null; }, {passive:true});
+let sx = null, sy0 = 0;
+lb.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy0 = e.touches[0].clientY; }, {passive:true});
+lb.addEventListener("touchend", e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - sy0) && cur.cat !== "long" && cur.cat !== "reel") openItem(cur.cat, cur.i + (dx < 0 ? 1 : -1)); sx = null; }, {passive:true});
 
 // iOS only applies :active (tap glow on skills/experience/contact) when the page listens for touches
 document.addEventListener("touchstart", () => {}, {passive:true});
 
 // theme + menu
 const root = document.documentElement;
-$("theme").onclick = () => { root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light"; try { localStorage.setItem("as-theme", root.dataset.theme); } catch(e) {} };
+$("theme").onclick = () => { root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light"; try { localStorage.setItem("as-theme-a", root.dataset.theme); } catch(e) {} };
 const menuBtn = $("menu-btn"), menu = $("menu");
 menuBtn.onclick = () => { const o = menu.classList.toggle("open"); menuBtn.setAttribute("aria-expanded", o); };
 menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
 
+
+// phone: header over the showreel, current section in the thumb menu, swipe up/down between reels, Back closes the viewer
+const atTop = () => document.body.classList.toggle("at-top", scrollY < innerHeight * .55);
+addEventListener("scroll", atTop, {passive:true}); atTop();
+const barLinks = [...document.querySelectorAll('.bar a[href^="#"]')];
+const barSync = () => { let on = null; barLinks.forEach(a => { if (document.querySelector(a.getAttribute("href")).getBoundingClientRect().top < innerHeight * .45) on = a; }); barLinks.forEach(a => a.classList.toggle("on", a === on)); };
+addEventListener("scroll", () => requestAnimationFrame(barSync), {passive:true});
+// lights down: only the row nearest the middle of the screen stays bright
+const lights = () => { if (innerWidth > 759) return; ["g-long","g-shorts"].forEach(id => {
+  const g = $(id), r = g.getBoundingClientRect(), mid = innerHeight * .46, on = r.top < innerHeight * .62 && r.bottom > innerHeight * .3;
+  g.classList.toggle("dim", on); if (!on) return;
+  let best = 1e9, row = []; [...g.children].forEach(c => { if (!c.offsetWidth) return; const q = c.getBoundingClientRect(), k = Math.abs((q.top + q.bottom) / 2 - mid); if (k < best - 2){ best = k; row = [c]; } else if (k < best + 2) row.push(c); });
+  [...g.children].forEach(c => c.classList.toggle("lit", row.includes(c))); }); };
+addEventListener("scroll", () => requestAnimationFrame(lights), {passive:true}); addEventListener("resize", lights);
+$("watch").onclick = () => openItem("reel", 0);
+const openBase = openItem;
+openItem = async (cat, i) => {
+  const was = lb.open;
+  await openBase(cat, i);
+  if (!was && !history.state?.lb) history.pushState({lb:1}, "");
+};
+addEventListener("popstate", () => { if (lb.open) lb.close(); });
+lb.addEventListener("close", () => { if (history.state?.lb) history.back(); });
+// a tap right after a swipe can lose its click on phones, so the close button also listens for the touch itself
+$("lb-x").addEventListener("touchend", e => { e.preventDefault(); lb.close(); });
+// previews that fade in from black start a moment later, so the page never shows black tiles
+document.addEventListener("loadedmetadata", e => { const v = e.target; if (v.classList?.contains("pv") && v.duration > 4) v.currentTime = 1.6; }, true);
+let ty = null, tx0 = 0;
+lb.addEventListener("touchstart", e => { ty = e.touches.length === 1 ? e.touches[0].clientY : null; tx0 = e.touches[0].clientX; }, {passive:true});
+lb.addEventListener("touchend", e => {
+  if (ty === null) return; const dy = e.changedTouches[0].clientY - ty, dx = e.changedTouches[0].clientX - tx0; ty = null;
+  if (cur.cat !== "shorts" || Math.abs(dy) < 60 || Math.abs(dy) < Math.abs(dx) * 1.3) return;
+  lbm.style.setProperty("--from", dy < 0 ? "60%" : "-60%"); openItem("shorts", cur.i + (dy < 0 ? 1 : -1));
+}, {passive:true});
+
 // data: draft preview → last cached → defaults; then refresh from Firebase quietly
+// which design visitors see is chosen in the admin (Design tab); ?view shows this page whatever is chosen
+const THIS_DESIGN = "cinema";
+function goDesign(d){
+  if (/[?&]view\b/.test(location.search)) return false;
+  const want = d.settings?.design === "classic" ? "classic" : "cinema";
+  if (want === THIS_DESIGN) return false;
+  location.replace((want === "classic" ? "classic.html" : "index.html") + location.search + location.hash);
+  return true;
+}
 (function boot(){
   const valid = d => !!(d && d.settings && d.settings.showreel);
   // whichever is newer wins: the content shipped in data.js or what was last published from the admin
@@ -659,87 +819,22 @@ menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classLis
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } };
   if (/[?&]draft\b/.test(location.search)){
     const d = read("as-draft");
-    if (valid(d)){ $("draft-bar").hidden = false; render(d); return; }
+    if (valid(d)){ if (goDesign(d)) return; $("draft-bar").hidden = false; render(d); return; }
   }
   const cached = read("as-data");
+  if (fresh(cached) && goDesign(cached)) return;
   render(fresh(cached) ? cached : window.DEFAULT_DATA);
   fetch(`${CFG.dbUrl}/${CFG.dataNode}.json`).then(r => r.ok ? r.json() : null).then(d => {
-    if (!fresh(d)) return;
+    if (!fresh(d)){ if (d){ try { localStorage.removeItem("as-data"); } catch(e) {} goDesign(window.DEFAULT_DATA); } return; }
     const s = JSON.stringify(d);
-    if (s === JSON.stringify(D)) return;
     try { localStorage.setItem("as-data", s); } catch(e) {}
+    if (goDesign(d) || s === JSON.stringify(D)) return;
     // only swap content if the visitor hasn't scrolled into the work yet — no jumps mid-scroll
     if (scrollY < $("work").offsetTop - 100) render(d);
   }).catch(() => {});
 })();
 </script>
 
-<!-- 3D play button next to the name: three.js from a CDN, paused whenever it is off screen -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
-<script type="module">
-import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
-const cv = document.getElementById("hero3d");
-const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let renderer;
-try { renderer = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:true, powerPreference:"low-power"}); } catch(e) { cv.hidden = true; }
-
-if (renderer){
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .1, 50);
-  cam.position.set(0, 0, 8);
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), .04).texture;
-
-  // rounded "play" triangle, extruded with a soft bevel
-  const pts = [new THREE.Vector2(-.75, 1), new THREE.Vector2(-.75, -1), new THREE.Vector2(1.05, 0)], rad = .32;
-  const shape = new THREE.Shape();
-  pts.forEach((p, i) => {
-    const a = pts[(i + 2) % 3], b = pts[(i + 1) % 3];
-    const p1 = p.clone().lerp(a, rad / p.distanceTo(a)), p2 = p.clone().lerp(b, rad / p.distanceTo(b));
-    i ? shape.lineTo(p1.x, p1.y) : shape.moveTo(p1.x, p1.y);
-    shape.quadraticCurveTo(p.x, p.y, p2.x, p2.y);
-  });
-  const geo = new THREE.ExtrudeGeometry(shape, {depth:.4, bevelEnabled:true, bevelThickness:.2, bevelSize:.16, bevelSegments:10, curveSegments:28});
-  geo.center();
-  const play = new THREE.Mesh(geo, new THREE.MeshPhysicalMaterial({color:0x7c5cff, metalness:.3, roughness:.18, clearcoat:1, clearcoatRoughness:.12}));
-
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.9, .05, 20, 180),
-    new THREE.MeshStandardMaterial({color:0x22d3ee, emissive:0x22d3ee, emissiveIntensity:.45, metalness:.5, roughness:.25}));
-  [0x22d3ee, 0xff5fd2, 0xffffff].forEach((c, i) => {
-    const o = new THREE.Mesh(new THREE.SphereGeometry(.12, 24, 16), new THREE.MeshStandardMaterial({color:c, emissive:c, emissiveIntensity:.7, roughness:.3}));
-    const a = i * 2.094; o.position.set(Math.cos(a) * 1.9, Math.sin(a) * 1.9, 0); ring.add(o);
-  });
-  const tiltRing = new THREE.Group(); tiltRing.rotation.set(1.15, .35, 0); tiltRing.add(ring);
-  const g = new THREE.Group(); g.add(play, tiltRing); scene.add(g);
-
-  const l1 = new THREE.PointLight(0x22d3ee, 60, 30); l1.position.set(3.5, 2.5, 4);
-  const l2 = new THREE.PointLight(0xff5fd2, 40, 30); l2.position.set(-3.5, -2, 3);
-  scene.add(l1, l2, new THREE.AmbientLight(0xffffff, .35));
-
-  const fit = () => { const w = cv.clientWidth || 96, h = cv.clientHeight || 96; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
-  new ResizeObserver(fit).observe(cv); fit();
-
-  let px = 0, py = 0;
-  addEventListener("pointermove", e => { px = e.clientX / innerWidth - .5; py = e.clientY / innerHeight - .5; }, {passive:true});
-
-  const frame = t => {
-    g.position.y = Math.sin(t * 1.3) * .14;
-    play.rotation.y = Math.sin(t * .8) * .55 + px * .7;
-    play.rotation.x = Math.sin(t * .5) * .12 + py * .45;
-    ring.rotation.z = t * .6;
-    renderer.render(scene, cam);
-  };
-  let on = true, raf = 0; const clock = new THREE.Clock();
-  const loop = () => { cancelAnimationFrame(raf); const step = () => { if (!on || document.hidden) return; frame(clock.getElapsedTime()); raf = requestAnimationFrame(step); }; step(); };
-  if (still) frame(.6);
-  else {
-    new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) loop(); }).observe(cv);
-    document.addEventListener("visibilitychange", () => { if (!document.hidden && on) loop(); });
-    loop();
-  }
-}
-</script>
 </body>
 </html>
