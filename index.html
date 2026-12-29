@@ -133,8 +133,10 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px s
 .badge-play{position:absolute;right:9px;bottom:9px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center}
 .badge-play svg{width:13px;height:13px;color:#000;margin-left:2px}
 .ai-tag{position:absolute;left:9px;bottom:16px;font-size:10.5px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:6px;color:#fff;background:linear-gradient(90deg,var(--ai1),var(--ai2))}
-.gfx{columns:2;column-gap:10px}
-.gfx .card{margin-bottom:10px;break-inside:avoid;border-radius:10px}
+.gfx,.gfx-col{display:flex;gap:10px}
+.gfx{align-items:flex-start}
+.gfx-col{flex:1 1 0;min-width:0;flex-direction:column}
+.gfx .card{border-radius:10px}
 .gfx .thumb{aspect-ratio:var(--ar)}
 .thumb img.gfx-in{animation:gfx-in .9s ease}
 @keyframes gfx-in{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:none}}
@@ -213,7 +215,7 @@ dialog::backdrop{background:rgba(5,5,7,.95)}
   .grid-long,.grid-v{gap:16px}
   .grid-long{grid-template-columns:repeat(2,1fr)}
   .grid-v{grid-template-columns:repeat(4,1fr)}
-  .gfx{columns:3;column-gap:14px}.gfx .card{margin-bottom:14px}
+  .gfx,.gfx-col{gap:14px}
   .sk-grid{grid-template-columns:repeat(2,1fr);gap:16px}
   .ways{grid-template-columns:repeat(3,1fr)}
   .lb{padding:70px 80px}
@@ -226,7 +228,6 @@ dialog::backdrop{background:rgba(5,5,7,.95)}
   .menu-btn,.menu{display:none!important}
   .grid-long{grid-template-columns:repeat(3,1fr)}
   .grid-v{grid-template-columns:repeat(5,1fr)}
-  .gfx{columns:4}
   .sk-grid{grid-template-columns:repeat(4,1fr)}
   .exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
   .contact-h{margin-top:0}
@@ -435,7 +436,6 @@ function mediaUrl(id){
 
 let D;            // current data
 let lists = {};   // visible items per category
-const FIRST_GFX = 10;   // graphics shown before "View more"; the button reveals the rest
 let shown = 0;
 
 function cardHTML(cat, it, i){
@@ -485,17 +485,29 @@ function render(data){
   wire();
 }
 
-function moreGfx(){
-  // first call shows the opening tiles; "View more" rebuilds the grid in order, which also puts slideshow tiles back
-  const n = shown ? lists.graphics.length : Math.min(FIRST_GFX, lists.graphics.length);
-  $("g-graphics").innerHTML = lists.graphics.slice(0, n).map((it, i) => cardHTML("graphics", it, i)).join("");
-  shown = n;
+const gfxShape = i => (+lists.graphics[i].r || 1).toFixed(2);
+const gfxCols = () => innerWidth >= 1060 ? 4 : innerWidth >= 760 ? 3 : 2;
+let gfxDrawn = 0;
+function moreGfx(open){
+  // first call shows two full rows of same-shape tiles; "View more" shows everything in order
+  const all = lists.graphics.map((it, i) => i), cols = gfxCols(), first = cols * 2;
+  let show = all;
+  if (!open && all.length > first){
+    const same = all.filter(i => gfxShape(i) === gfxShape(0));
+    show = (same.length >= first ? same : all).slice(0, first);
+  }
+  // always fill the shortest column, so the columns end level instead of leaving one nearly empty
+  const col = Array.from({length:cols}, () => ({h:0, html:""}));
+  show.forEach(i => { const c = col.reduce((a, b) => b.h < a.h - .01 ? b : a); c.html += cardHTML("graphics", lists.graphics[i], i); c.h += +gfxShape(i) + .05; });
+  $("g-graphics").innerHTML = col.map(c => `<div class="gfx-col">${c.html}</div>`).join("");
+  shown = show.length; gfxDrawn = cols;
   $("more").parentElement.hidden = shown >= lists.graphics.length;
   $("more").textContent = `View more (${lists.graphics.length - shown})`;
   wire();
   gfxStart();
 }
-$("more").onclick = moreGfx;
+$("more").onclick = () => moreGfx(true);
+addEventListener("resize", () => { if (D && gfxCols() !== gfxDrawn) moreGfx(shown >= lists.graphics.length); });
 
 // graphics slideshow: each tile on show swaps to a random hidden graphic of the same shape (so nothing moves),
 // after 4 s and then at its own random moment; runs only while the section is on screen
@@ -626,15 +638,17 @@ menu.addEventListener("click", e => { if (e.target.closest("a")) { menu.classLis
 // data: draft preview → last cached → defaults; then refresh from Firebase quietly
 (function boot(){
   const valid = d => !!(d && d.settings && d.settings.showreel);
+  // whichever is newer wins: the content shipped in data.js or what was last published from the admin
+  const fresh = d => valid(d) && (+d.updated || 0) >= (+window.DEFAULT_DATA.updated || 0);
   const read = k => { try { return JSON.parse(localStorage.getItem(k)); } catch(e) { return null; } };
   if (/[?&]draft\b/.test(location.search)){
     const d = read("as-draft");
     if (valid(d)){ $("draft-bar").hidden = false; render(d); return; }
   }
   const cached = read("as-data");
-  render(valid(cached) ? cached : window.DEFAULT_DATA);
+  render(fresh(cached) ? cached : window.DEFAULT_DATA);
   fetch(`${CFG.dbUrl}/${CFG.dataNode}.json`).then(r => r.ok ? r.json() : null).then(d => {
-    if (!valid(d)) return;
+    if (!fresh(d)) return;
     const s = JSON.stringify(d);
     if (s === JSON.stringify(D)) return;
     try { localStorage.setItem("as-data", s); } catch(e) {}

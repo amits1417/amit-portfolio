@@ -1,79 +1,158 @@
-// Default site content. The live site uses what is saved from the admin panel (Firebase "v2");
-// this file is the fallback and the starting point for "Reset to defaults" in the admin.
+// Site content. The site shows whichever is newer: this file or the last "Save & publish" from the admin
+// (Firebase "v2"). "updated" is a time in milliseconds; raise it here when this file should win.
 //
 // Media "src" formats:
 //   yt:<id>          YouTube video (thumbnail on the card, plays in the viewer)
-//   https://...mp4   Cloudflare R2 / any direct video (muted auto-preview on the card)
+//   https://...mp4   Cloudflare R2 / any direct video; assets/videos/... = video in this site
 //                    optional pv: short silent clip the card loops instead; poster: image shown before it plays
 //   https://...jpg   image link            assets/...   image in this site
 //   media:<id>       image uploaded from the admin panel
-(function () {
-  const R2 = "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/";
-  // former YouTube videos, now on R2: full video + 8 s silent card preview + poster
-  const yt = (id, ai = true) => { const b = R2 + "portfolio/yt-" + id; return { id: "v_" + id.replace(/[^A-Za-z0-9]/g, ""), src: b + ".mp4", pv: b + "-pv.mp4", poster: b + ".jpg", ai }; };
-  const gfx = "g01|1.778,g02|1.778,g03|1.25,g04|0.524,g05|1.778,g06|1.778,g07|0.562,g08|1.778,g09|1.778,g10|1.25,g11|0.524,g12|1.25,g13|1.778,g14|1.778,g15|1.778,g16|1.25,g17|1,g18|1,g19|1,g20|1,g21|1,g22|1,g23|1,g24|1,g25|1,g26|1,g27|1.778,g28|1,g29|1,g30|1,g31|1,g32|1.778,g33|1,g34|1.778,g35|1,g36|1.778,g37|1,g38|1.778,g39|1,g40|1,g41|1,g42|1,g43|1,g44|1,g45|1,g46|1,g47|1,g48|1.778,g49|1,g50|1.778,g51|1,g52|1,g53|0.562,g54|0.562,g55|1.778,g56|1.778,g57|1.778,g58|1.778,g59|0.562,g60|1.778,g61|0.562,g62|1.778,g63|0.562,g64|1.778,g65|1.778,g66|1.778,g67|1.778,g68|0.562,g69|1.778,g70|1.778,g71|1.778,g72|0.562,g73|0.562,g74|0.562,g75|0.562";
-
-  window.DEFAULT_DATA = {
-    settings: {
-      role: "AI Video Editor",
-      name: "Amit Sharma",
-      available: "Available · Surat or Remote",
-      tags: "AI videos · Explainers · Ads · Reels",
-      showreel: { title: "AI Avatar Introduction", src: R2 + "Amit%20Sharma%20(AI%20Avtar%20introduction).mp4", poster: "assets/showreel_cover.jpg" },
-      stats: [ { n: "500+", l: "videos" }, { n: "15+", l: "AI tools" }, { n: "4", l: "channels" }, { n: "4+", l: "years" } ],
-      whatsapp: "918866414870",
-      phone: "+91 88664 14870",
-      email: "amits1417@gmail.com",
-      cv: "assets/Amit_Sharma_CV.pdf",
-      location: "Surat, India"
-    },
+window.DEFAULT_DATA = {
+    updated: 1798567600141,
+    settings: {"available": "Available · Surat or Remote", "cv": "assets/Amit_Sharma_CV.pdf", "email": "amits1417@gmail.com", "location": "Surat, India", "name": "Amit Sharma", "phone": "+91 88664 14870", "role": "AI Video Editor", "showreel": {"poster": "assets/showreel_cover.jpg", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/Amit%20Sharma%20(AI%20Avtar%20introduction).mp4", "title": "AI Avatar Introduction"}, "stats": [{"l": "videos", "n": "500+"}, {"l": "AI tools", "n": "15+"}, {"l": "channels", "n": "4"}, {"l": "years", "n": "4+"}], "tags": "AI videos · Explainers · Ads · Reels", "whatsapp": "918866414870"},
     long: [
-      yt("83O2G6EsLbo"),
-      { id: "v_tokenlisting", src: R2 + "vidssave.com%20Token%20listing%20%20%20Landscap%20size%201%20720P.mp4", pv: R2 + "portfolio/r2-tokenlisting-pv.mp4", poster: R2 + "portfolio/r2-tokenlisting.jpg", ai: true },
-      yt("2v2oMZVewBQ"), yt("TTtFJ-nny6c"), yt("Q7gbECCut0I"), yt("AADH9MAhInM"), yt("aIK-zfErri8"), yt("I_oX5kUWfSU"),
-      yt("i2htqgNC5HA"), yt("dCmqpZCpYUo"), yt("VOu6W3cEENw"), yt("BFs1r-W2YDg")
+      {"id": "v_ZYeBE6L94fI", "src": "yt:ZYeBE6L94fI", "ai": true},
+      {"ai": true, "id": "v_83O2G6EsLbo", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-83O2G6EsLbo.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-83O2G6EsLbo-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-83O2G6EsLbo.mp4"},
+      {"ai": true, "id": "v_mvm4mugobbft", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/eZee-Mint-Demo-1080p.mp4", "pv": "assets/videos/ezee-demo-pv.mp4", "poster": "assets/videos/ezee-demo.jpg"},
+      {"ai": true, "id": "v_dCmqpZCpYUo", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-dCmqpZCpYUo.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-dCmqpZCpYUo-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-dCmqpZCpYUo.mp4"},
+      {"ai": true, "id": "v_tokenlisting", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/r2-tokenlisting.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/r2-tokenlisting-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/vidssave.com%20Token%20listing%20%20%20Landscap%20size%201%20720P.mp4"},
+      {"ai": true, "id": "v_TTtFJnny6c", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-TTtFJ-nny6c.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-TTtFJ-nny6c-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-TTtFJ-nny6c.mp4"},
+      {"ai": true, "id": "v_AADH9MAhInM", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-AADH9MAhInM.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-AADH9MAhInM-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-AADH9MAhInM.mp4"},
+      {"ai": true, "id": "v_2v2oMZVewBQ", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-2v2oMZVewBQ.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-2v2oMZVewBQ-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-2v2oMZVewBQ.mp4"},
+      {"ai": true, "id": "v_Q7gbECCut0I", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Q7gbECCut0I.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Q7gbECCut0I-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Q7gbECCut0I.mp4"},
+      {"ai": true, "id": "v_aIKzfErri8", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-aIK-zfErri8.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-aIK-zfErri8-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-aIK-zfErri8.mp4"},
+      {"ai": true, "id": "v_BFs1rW2YDg", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-BFs1r-W2YDg.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-BFs1r-W2YDg-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-BFs1r-W2YDg.mp4"},
+      {"ai": true, "id": "v_IoX5kUWfSU", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-I_oX5kUWfSU.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-I_oX5kUWfSU-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-I_oX5kUWfSU.mp4"},
+      {"ai": true, "id": "v_i2htqgNC5HA", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-i2htqgNC5HA.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-i2htqgNC5HA-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-i2htqgNC5HA.mp4"},
+      {"ai": true, "id": "v_VOu6W3cEENw", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-VOu6W3cEENw.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-VOu6W3cEENw-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-VOu6W3cEENw.mp4"}
     ],
     shorts: [
-      ...["ai-saree4", "ai-saree7"].map(k => { const b = R2 + "portfolio/" + k; return { id: "v_" + k.replace("-", ""), src: b + ".mp4", pv: b + "-pv.mp4", poster: b + ".jpg", ai: true }; }),
-      { id: "v_mlmmeta", src: R2 + "MLM%20Meta%20ad%201080x1920.mp4", pv: R2 + "portfolio/r2-mlmmeta-pv.mp4", poster: R2 + "portfolio/r2-mlmmeta.jpg", ai: true },
-      yt("N2WsyGUU6e4", false), yt("x4abZYsjf4Q", false),
-      yt("7KJsPO_d3G8"), yt("-2E3aBcKtUI"), yt("ACNkZXtTypE"), yt("Piuj_fYhdHA"), yt("Yy2LZwwfh-I"), yt("XA3aiIh4hW4"),
-      yt("wnueL2OtrR4"), yt("-u55d4x04YE"), yt("vvGQTzy1Rsk"), yt("HUSpKLseZPk"), yt("PmvZZOJ6zXA"), yt("PpHcQ5qNahQ"),
-      yt("Q6pJRKrB4Is"), yt("zX-9dtu8NaQ"), yt("ZCpKe3_3jss"), yt("R-iALzeIIvY"), yt("xctF_fqofxo"), yt("Rsc_dXkwImw"),
-      yt("Gz1YzhFklio"), yt("2xHxwJKunN4"), yt("qLBYcsA6ahA"), yt("6Nd3apJqp4Y"), yt("DYRCz37RDII"), yt("6cFqyUHVMuI")
+      {"id": "v_saleenglish", "src": "assets/videos/sale-english.mp4", "pv": "assets/videos/sale-english-pv.mp4", "poster": "assets/videos/sale-english.jpg", "ai": true},
+      {"id": "v_hossale1", "src": "assets/videos/hos-sale-1.mp4", "pv": "assets/videos/hos-sale-1-pv.mp4", "poster": "assets/videos/hos-sale-1.jpg", "ai": true},
+      {"ai": true, "id": "v_aisaree4", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/ai-saree4.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/ai-saree4-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/ai-saree4.mp4"},
+      {"id": "v_salehindi", "src": "assets/videos/sale-hindi.mp4", "pv": "assets/videos/sale-hindi-pv.mp4", "poster": "assets/videos/sale-hindi.jpg", "ai": true},
+      {"ai": true, "id": "v_6Nd3apJqp4Y", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-6Nd3apJqp4Y.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-6Nd3apJqp4Y-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-6Nd3apJqp4Y.mp4"},
+      {"id": "v_hossale2", "src": "assets/videos/hos-sale-2.mp4", "pv": "assets/videos/hos-sale-2-pv.mp4", "poster": "assets/videos/hos-sale-2.jpg", "ai": true},
+      {"ai": true, "id": "v_PmvZZOJ6zXA", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-PmvZZOJ6zXA.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-PmvZZOJ6zXA-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-PmvZZOJ6zXA.mp4"},
+      {"id": "v_hosnewyearoffer", "src": "assets/videos/hos-newyear-offer.mp4", "pv": "assets/videos/hos-newyear-offer-pv.mp4", "poster": "assets/videos/hos-newyear-offer.jpg", "ai": true},
+      {"ai": true, "id": "v_aisaree7", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/ai-saree7.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/ai-saree7-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/ai-saree7.mp4"},
+      {"ai": false, "id": "v_x4abZYsjf4Q", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-x4abZYsjf4Q.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-x4abZYsjf4Q-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-x4abZYsjf4Q.mp4"},
+      {"ai": true, "id": "v_DYRCz37RDII", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-DYRCz37RDII.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-DYRCz37RDII-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-DYRCz37RDII.mp4"},
+      {"ai": true, "id": "v_6cFqyUHVMuI", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-6cFqyUHVMuI.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-6cFqyUHVMuI-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-6cFqyUHVMuI.mp4"},
+      {"ai": true, "id": "v_ACNkZXtTypE", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-ACNkZXtTypE.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-ACNkZXtTypE-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-ACNkZXtTypE.mp4"},
+      {"ai": true, "id": "v_7KJsPOd3G8", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-7KJsPO_d3G8.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-7KJsPO_d3G8-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-7KJsPO_d3G8.mp4"},
+      {"ai": false, "id": "v_N2WsyGUU6e4", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-N2WsyGUU6e4.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-N2WsyGUU6e4-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-N2WsyGUU6e4.mp4"},
+      {"ai": true, "id": "v_mlmmeta", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/r2-mlmmeta.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/r2-mlmmeta-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/MLM%20Meta%20ad%201080x1920.mp4"},
+      {"ai": true, "id": "v_PiujfYhdHA", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Piuj_fYhdHA.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Piuj_fYhdHA-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Piuj_fYhdHA.mp4"},
+      {"id": "v_hosnewyearsarees", "src": "assets/videos/hos-newyear-sarees.mp4", "pv": "assets/videos/hos-newyear-sarees-pv.mp4", "poster": "assets/videos/hos-newyear-sarees.jpg", "ai": true},
+      {"ai": true, "id": "v_qLBYcsA6ahA", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-qLBYcsA6ahA.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-qLBYcsA6ahA-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-qLBYcsA6ahA.mp4"},
+      {"ai": true, "id": "v_Gz1YzhFklio", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Gz1YzhFklio.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Gz1YzhFklio-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Gz1YzhFklio.mp4"},
+      {"ai": true, "id": "v_u55d4x04YE", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt--u55d4x04YE.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt--u55d4x04YE-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt--u55d4x04YE.mp4"},
+      {"ai": true, "id": "v_vvGQTzy1Rsk", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-vvGQTzy1Rsk.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-vvGQTzy1Rsk-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-vvGQTzy1Rsk.mp4"},
+      {"ai": true, "id": "v_wnueL2OtrR4", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-wnueL2OtrR4.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-wnueL2OtrR4-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-wnueL2OtrR4.mp4"},
+      {"ai": true, "id": "v_2xHxwJKunN4", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-2xHxwJKunN4.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-2xHxwJKunN4-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-2xHxwJKunN4.mp4"},
+      {"ai": true, "hidden": false, "id": "v_2E3aBcKtUI", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt--2E3aBcKtUI.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt--2E3aBcKtUI-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt--2E3aBcKtUI.mp4"},
+      {"ai": true, "id": "v_PpHcQ5qNahQ", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-PpHcQ5qNahQ.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-PpHcQ5qNahQ-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-PpHcQ5qNahQ.mp4"},
+      {"ai": true, "id": "v_Q6pJRKrB4Is", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Q6pJRKrB4Is.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Q6pJRKrB4Is-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Q6pJRKrB4Is.mp4"},
+      {"ai": true, "id": "v_HUSpKLseZPk", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-HUSpKLseZPk.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-HUSpKLseZPk-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-HUSpKLseZPk.mp4"},
+      {"ai": true, "id": "v_Yy2LZwwfhI", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Yy2LZwwfh-I.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Yy2LZwwfh-I-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Yy2LZwwfh-I.mp4"},
+      {"ai": true, "id": "v_XA3aiIh4hW4", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-XA3aiIh4hW4.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-XA3aiIh4hW4-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-XA3aiIh4hW4.mp4"},
+      {"ai": true, "id": "v_zX9dtu8NaQ", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-zX-9dtu8NaQ.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-zX-9dtu8NaQ-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-zX-9dtu8NaQ.mp4"},
+      {"ai": true, "id": "v_ZCpKe33jss", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-ZCpKe3_3jss.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-ZCpKe3_3jss-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-ZCpKe3_3jss.mp4"},
+      {"ai": true, "id": "v_xctFfqofxo", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-xctF_fqofxo.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-xctF_fqofxo-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-xctF_fqofxo.mp4"},
+      {"ai": true, "id": "v_RiALzeIIvY", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-R-iALzeIIvY.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-R-iALzeIIvY-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-R-iALzeIIvY.mp4"},
+      {"ai": true, "id": "v_RscdXkwImw", "poster": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Rsc_dXkwImw.jpg", "pv": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Rsc_dXkwImw-pv.mp4", "src": "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/yt-Rsc_dXkwImw.mp4"}
     ],
-    graphics: gfx.split(",").map(s => { const [k, r] = s.split("|"); return { id: "g_" + k, src: "assets/work/" + k + ".jpg", r: +r, ai: false }; }),
+    graphics: [
+      {"ai": false, "id": "g_mvgdtwxy7hi9", "r": 1.778, "src": "media:g_mvgdtwxy7hi9"},
+      {"ai": false, "id": "g_mvgdtxnahesa", "r": 1.778, "src": "media:g_mvgdtxnahesa"},
+      {"ai": false, "id": "g_mvgdtxi4i74j", "r": 1.778, "src": "media:g_mvgdtxi4i74j"},
+      {"ai": false, "id": "g_mvgdtx2mbx8i", "r": 1.778, "src": "media:g_mvgdtx2mbx8i"},
+      {"ai": false, "id": "g_mvgdtx7vh2aw", "r": 1.778, "src": "media:g_mvgdtx7vh2aw"},
+      {"ai": false, "id": "g_mvgdtxd0h41e", "r": 1.778, "src": "media:g_mvgdtxd0h41e"},
+      {"ai": false, "id": "g_mvgdtxsuicra", "r": 1.778, "src": "media:g_mvgdtxsuicra"},
+      {"ai": false, "id": "g_g01", "r": 1.778, "src": "assets/work/g01.jpg"},
+      {"ai": false, "id": "g_g02", "r": 1.778, "src": "assets/work/g02.jpg"},
+      {"ai": false, "id": "g_g03", "r": 1.25, "src": "assets/work/g03.jpg"},
+      {"ai": false, "id": "g_g04", "r": 0.524, "src": "assets/work/g04.jpg"},
+      {"ai": false, "id": "g_g05", "r": 1.778, "src": "assets/work/g05.jpg"},
+      {"ai": false, "id": "g_g08", "r": 1.778, "src": "assets/work/g08.jpg"},
+      {"ai": false, "id": "g_g09", "r": 1.778, "src": "assets/work/g09.jpg"},
+      {"ai": false, "id": "g_g10", "r": 1.25, "src": "assets/work/g10.jpg"},
+      {"ai": false, "id": "g_g13", "r": 1.778, "src": "assets/work/g13.jpg"},
+      {"ai": false, "id": "g_g14", "r": 1.778, "src": "assets/work/g14.jpg"},
+      {"ai": false, "id": "g_g15", "r": 1.778, "src": "assets/work/g15.jpg"},
+      {"ai": false, "id": "g_g16", "r": 1.25, "src": "assets/work/g16.jpg"},
+      {"ai": false, "id": "g_g17", "r": 1, "src": "assets/work/g17.jpg"},
+      {"ai": false, "id": "g_g18", "r": 1, "src": "assets/work/g18.jpg"},
+      {"ai": false, "id": "g_g19", "r": 1, "src": "assets/work/g19.jpg"},
+      {"ai": false, "id": "g_g20", "r": 1, "src": "assets/work/g20.jpg"},
+      {"ai": false, "id": "g_g21", "r": 1, "src": "assets/work/g21.jpg"},
+      {"ai": false, "id": "g_g22", "r": 1, "src": "assets/work/g22.jpg"},
+      {"ai": false, "id": "g_g23", "r": 1, "src": "assets/work/g23.jpg"},
+      {"ai": false, "id": "g_g24", "r": 1, "src": "assets/work/g24.jpg"},
+      {"ai": false, "id": "g_g25", "r": 1, "src": "assets/work/g25.jpg"},
+      {"ai": false, "id": "g_g26", "r": 1, "src": "assets/work/g26.jpg"},
+      {"ai": false, "id": "g_g27", "r": 1.778, "src": "assets/work/g27.jpg"},
+      {"ai": false, "id": "g_g28", "r": 1, "src": "assets/work/g28.jpg"},
+      {"ai": false, "id": "g_g29", "r": 1, "src": "assets/work/g29.jpg"},
+      {"ai": false, "id": "g_g30", "r": 1, "src": "assets/work/g30.jpg"},
+      {"ai": false, "id": "g_g31", "r": 1, "src": "assets/work/g31.jpg"},
+      {"ai": false, "id": "g_g32", "r": 1.778, "src": "assets/work/g32.jpg"},
+      {"ai": false, "id": "g_g33", "r": 1, "src": "assets/work/g33.jpg"},
+      {"ai": false, "id": "g_g34", "r": 1.778, "src": "assets/work/g34.jpg"},
+      {"ai": false, "id": "g_g35", "r": 1, "src": "assets/work/g35.jpg"},
+      {"ai": false, "id": "g_g36", "r": 1.778, "src": "assets/work/g36.jpg"},
+      {"ai": false, "id": "g_g37", "r": 1, "src": "assets/work/g37.jpg"},
+      {"ai": false, "id": "g_g38", "r": 1.778, "src": "assets/work/g38.jpg"},
+      {"ai": false, "id": "g_g39", "r": 1, "src": "assets/work/g39.jpg"},
+      {"ai": false, "id": "g_g40", "r": 1, "src": "assets/work/g40.jpg"},
+      {"ai": false, "id": "g_g41", "r": 1, "src": "assets/work/g41.jpg"},
+      {"ai": false, "id": "g_g42", "r": 1, "src": "assets/work/g42.jpg"},
+      {"ai": false, "id": "g_g43", "r": 1, "src": "assets/work/g43.jpg"},
+      {"ai": false, "id": "g_g44", "r": 1, "src": "assets/work/g44.jpg"},
+      {"ai": false, "id": "g_g45", "r": 1, "src": "assets/work/g45.jpg"},
+      {"ai": false, "id": "g_g46", "r": 1, "src": "assets/work/g46.jpg"},
+      {"ai": false, "id": "g_g47", "r": 1, "src": "assets/work/g47.jpg"},
+      {"ai": false, "id": "g_g49", "r": 1, "src": "assets/work/g49.jpg"},
+      {"ai": false, "id": "g_g50", "r": 1.778, "src": "assets/work/g50.jpg"},
+      {"ai": false, "id": "g_g51", "r": 1, "src": "assets/work/g51.jpg"},
+      {"ai": false, "id": "g_g52", "r": 1, "src": "assets/work/g52.jpg"},
+      {"ai": false, "id": "g_g53", "r": 0.562, "src": "assets/work/g53.jpg"},
+      {"ai": false, "id": "g_g54", "r": 0.562, "src": "assets/work/g54.jpg"},
+      {"ai": false, "id": "g_g55", "r": 1.778, "src": "assets/work/g55.jpg"},
+      {"ai": false, "id": "g_g56", "r": 1.778, "src": "assets/work/g56.jpg"},
+      {"ai": false, "id": "g_g57", "r": 1.778, "src": "assets/work/g57.jpg"},
+      {"ai": false, "id": "g_g58", "r": 1.778, "src": "assets/work/g58.jpg"},
+      {"ai": false, "id": "g_g59", "r": 0.562, "src": "assets/work/g59.jpg"},
+      {"ai": false, "id": "g_g60", "r": 1.778, "src": "assets/work/g60.jpg"},
+      {"ai": false, "id": "g_g61", "r": 0.562, "src": "assets/work/g61.jpg"},
+      {"ai": false, "id": "g_g62", "r": 1.778, "src": "assets/work/g62.jpg"},
+      {"ai": false, "id": "g_g63", "r": 0.562, "src": "assets/work/g63.jpg"},
+      {"ai": false, "id": "g_g64", "r": 1.778, "src": "assets/work/g64.jpg"},
+      {"ai": false, "id": "g_g65", "r": 1.778, "src": "assets/work/g65.jpg"},
+      {"ai": false, "id": "g_g66", "r": 1.778, "src": "assets/work/g66.jpg"},
+      {"ai": false, "id": "g_g67", "r": 1.778, "src": "assets/work/g67.jpg"},
+      {"ai": false, "id": "g_g68", "r": 0.562, "src": "assets/work/g68.jpg"},
+      {"ai": false, "id": "g_g69", "r": 1.778, "src": "assets/work/g69.jpg"},
+      {"ai": false, "id": "g_g70", "r": 1.778, "src": "assets/work/g70.jpg"},
+      {"ai": false, "id": "g_g71", "r": 1.778, "src": "assets/work/g71.jpg"},
+      {"ai": false, "id": "g_g72", "r": 0.562, "src": "assets/work/g72.jpg"},
+      {"ai": false, "id": "g_g73", "r": 0.562, "src": "assets/work/g73.jpg"},
+      {"ai": false, "id": "g_g74", "r": 0.562, "src": "assets/work/g74.jpg"},
+      {"ai": false, "id": "g_g75", "r": 0.562, "src": "assets/work/g75.jpg"}
+    ],
     skills: [
-      { name: "AI Tools", color: "#9b7bff", icon: "ai", tools: [
-        { n: "Higgsfield", l: 4, c: "#c8ff3d", i: "" }, { n: "Topaz Video AI", l: 4, c: "#5ab0ff", i: "" },
-        { n: "HeyGen", l: 3, c: "#74AA9C", i: "assets/icons/soft_11.png" }, { n: "Runway", l: 3, c: "#FFFFFF", i: "assets/icons/soft_30.png" },
-        { n: "Midjourney", l: 3, c: "#FFFFFF", i: "assets/icons/soft_29.png" }, { n: "Google Veo", l: 2, c: "#4285F4", i: "https://www.vectorlogo.zone/logos/google/google-icon.svg" },
-        { n: "Google Flow", l: 2, c: "#4285F4", i: "https://www.vectorlogo.zone/logos/google/google-icon.svg" }, { n: "ElevenLabs", l: 2, c: "#FEE75C", i: "assets/icons/soft_19.svg" },
-        { n: "Narakeet", l: 4, c: "#5b6bff", i: "assets/icons/soft_18.png" }, { n: "ChatGPT", l: 3, c: "#00A67E", i: "assets/icons/soft_12.svg" },
-        { n: "Gemini", l: 3, c: "#1A73E8", i: "assets/icons/soft_13.png" }, { n: "Grok", l: 4, c: "#FFFFFF", i: "https://cdn.simpleicons.org/x/ffffff" },
-        { n: "GenTube", l: 3, c: "#FF4D4D", i: "" }, { n: "OpenFM", l: 4, c: "#1DB954", i: "" }, { n: "Google Antigravity", l: 3, c: "#1A73E8", i: "" } ] },
-      { name: "Video Editing", color: "#4d94ff", icon: "video", tools: [
-        { n: "Adobe Premiere Pro", l: 4, c: "#9999FF", i: "https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" },
-        { n: "CapCut", l: 4, c: "#00C4CC", i: "assets/icons/soft_28.png" }, { n: "Filmora", l: 4, c: "#00C4CC", i: "assets/icons/soft_3.png" },
-        { n: "ProShow Producer", l: 4, c: "#4285F4", i: "assets/icons/soft_1784788948308.png" },
-        { n: "Adobe After Effects", l: 3, c: "#D291FF", i: "https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" },
-        { n: "DaVinci Resolve", l: 2, c: "#FF9A00", i: "assets/icons/soft_4.png" }, { n: "Final Cut Pro", l: 1, c: "#FF3366", i: "assets/icons/soft_27.png" } ] },
-      { name: "Graphics Design", color: "#22d3ee", icon: "palette", tools: [
-        { n: "Canva", l: 5, c: "#00C4CC", i: "https://www.vectorlogo.zone/logos/canva/canva-icon.svg" }, { n: "Adobe Photoshop", l: 4, c: "#31A8FF", i: "assets/icons/soft_5.png" },
-        { n: "CorelDRAW", l: 4, c: "#FFB900", i: "assets/icons/soft_7.png" }, { n: "Adobe Express", l: 4, c: "#FF4D4D", i: "assets/icons/soft_9.png" },
-        { n: "Adobe Illustrator", l: 3, c: "#FF9A00", i: "https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg" },
-        { n: "Figma", l: 2, c: "#F24E1E", i: "assets/icons/soft_10.svg" } ] },
-      { name: "Other Tools", color: "#f5a524", icon: "gear", tools: [
-        { n: "OBS Studio", l: 4, c: "#FFFFFF", i: "assets/icons/soft_21.svg" }, { n: "Streamlabs", l: 4, c: "#09D261", i: "assets/icons/soft_22.png" },
-        { n: "Microsoft Office", l: 4, c: "#D83B01", i: "https://www.vectorlogo.zone/logos/microsoft/microsoft-icon.svg" },
-        { n: "Audacity", l: 3, c: "#5b6bff", i: "assets/icons/soft_25.svg" }, { n: "Blender", l: 2, c: "#E87D0D", i: "https://www.vectorlogo.zone/logos/blender/blender-icon.svg" } ] }
+      {"color": "#9b7bff", "icon": "ai", "name": "AI Tools", "tools": [{"c": "#c8ff3d", "i": "", "l": 4, "n": "Higgsfield"}, {"c": "#5ab0ff", "i": "", "l": 4, "n": "Topaz Video AI"}, {"c": "#74AA9C", "i": "assets/icons/soft_11.png", "l": 3, "n": "HeyGen"}, {"c": "#FFFFFF", "i": "assets/icons/soft_30.png", "l": 3, "n": "Runway"}, {"c": "#FFFFFF", "i": "assets/icons/soft_29.png", "l": 3, "n": "Midjourney"}, {"c": "#4285F4", "i": "https://www.vectorlogo.zone/logos/google/google-icon.svg", "l": 2, "n": "Google Veo"}, {"c": "#4285F4", "i": "https://www.vectorlogo.zone/logos/google/google-icon.svg", "l": 2, "n": "Google Flow"}, {"c": "#FEE75C", "i": "assets/icons/soft_19.svg", "l": 2, "n": "ElevenLabs"}, {"c": "#5b6bff", "i": "assets/icons/soft_18.png", "l": 4, "n": "Narakeet"}, {"c": "#00A67E", "i": "assets/icons/soft_12.svg", "l": 3, "n": "ChatGPT"}, {"c": "#1A73E8", "i": "assets/icons/soft_13.png", "l": 3, "n": "Gemini"}, {"c": "#FFFFFF", "i": "https://cdn.simpleicons.org/x/ffffff", "l": 4, "n": "Grok"}, {"c": "#FF4D4D", "i": "", "l": 3, "n": "GenTube"}, {"c": "#1DB954", "i": "", "l": 4, "n": "OpenFM"}, {"c": "#1A73E8", "i": "", "l": 3, "n": "Google Antigravity"}]},
+      {"color": "#4d94ff", "icon": "video", "name": "Video Editing", "tools": [{"c": "#9999FF", "i": "https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg", "l": 4, "n": "Adobe Premiere Pro"}, {"c": "#00C4CC", "i": "assets/icons/soft_28.png", "l": 4, "n": "CapCut"}, {"c": "#00C4CC", "i": "assets/icons/soft_3.png", "l": 4, "n": "Filmora"}, {"c": "#4285F4", "i": "assets/icons/soft_1784788948308.png", "l": 4, "n": "ProShow Producer"}, {"c": "#D291FF", "i": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg", "l": 3, "n": "Adobe After Effects"}, {"c": "#FF9A00", "i": "assets/icons/soft_4.png", "l": 2, "n": "DaVinci Resolve"}, {"c": "#FF3366", "i": "assets/icons/soft_27.png", "l": 1, "n": "Final Cut Pro"}]},
+      {"color": "#22d3ee", "icon": "palette", "name": "Graphics Design", "tools": [{"c": "#00C4CC", "i": "https://www.vectorlogo.zone/logos/canva/canva-icon.svg", "l": 5, "n": "Canva"}, {"c": "#31A8FF", "i": "assets/icons/soft_5.png", "l": 4, "n": "Adobe Photoshop"}, {"c": "#FFB900", "i": "assets/icons/soft_7.png", "l": 4, "n": "CorelDRAW"}, {"c": "#FF4D4D", "i": "assets/icons/soft_9.png", "l": 4, "n": "Adobe Express"}, {"c": "#FF9A00", "i": "https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg", "l": 3, "n": "Adobe Illustrator"}, {"c": "#F24E1E", "i": "assets/icons/soft_10.svg", "l": 2, "n": "Figma"}]},
+      {"color": "#f5a524", "icon": "gear", "name": "Other Tools", "tools": [{"c": "#FFFFFF", "i": "assets/icons/soft_21.svg", "l": 4, "n": "OBS Studio"}, {"c": "#09D261", "i": "assets/icons/soft_22.png", "l": 4, "n": "Streamlabs"}, {"c": "#D83B01", "i": "https://www.vectorlogo.zone/logos/microsoft/microsoft-icon.svg", "l": 4, "n": "Microsoft Office"}, {"c": "#5b6bff", "i": "assets/icons/soft_25.svg", "l": 3, "n": "Audacity"}, {"c": "#E87D0D", "i": "https://www.vectorlogo.zone/logos/blender/blender-icon.svg", "l": 2, "n": "Blender"}]}
     ],
     experience: [
-      { role: "Senior Video Editor & Motion Designer", org: "Code Elevator, Surat", time: "Nov 2025 – now", now: true },
-      { role: "Digital Studio Manager & Video Editor", org: "Gujarat Career Academy, Surat", time: "Sep – Nov 2025" },
-      { role: "Lead Video Editor & Content Strategist", org: "Yuva Upnishad Foundation, Surat", time: "2022 – 2025" },
-      { role: "Digital Content & Graphic Designer", org: "Yuva Upnishad Publication, Surat", time: "2020 – 2022" }
+      {"now": true, "org": "Code Elevator, Surat", "role": "Senior Video Editor & Motion Designer", "time": "Nov 2025 – now"},
+      {"org": "Gujarat Career Academy, Surat", "role": "Digital Studio Manager & Video Editor", "time": "Sep – Nov 2025"},
+      {"org": "Yuva Upnishad Foundation, Surat", "role": "Lead Video Editor & Content Strategist", "time": "2022 – 2025"},
+      {"org": "Yuva Upnishad Publication, Surat", "role": "Digital Content & Graphic Designer", "time": "2020 – 2022"}
     ],
     education: "B.E. Mechanical Engineering · C.K. Pithawala College, Surat (GTU) · 2015"
-  };
-})();
+};

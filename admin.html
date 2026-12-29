@@ -185,10 +185,12 @@ function normalize(d){
 async function loadData(){
   let remote = null;
   try { const r = await db(CFG.dataNode); if (r.ok) remote = await r.json(); } catch(e) {}
-  published = remote ? normalize(remote) : null;
-  if (published) publishedMedia = mediaIds(published);
+  // data.js can carry newer content than the last publish; the site shows the newer one, so edit that one
+  const newer = d => (+d?.updated || 0) >= (+window.DEFAULT_DATA.updated || 0);
+  if (remote) publishedMedia = mediaIds(remote);
+  published = remote ? normalize(newer(remote) ? remote : window.DEFAULT_DATA) : null;
   let draft = null; try { draft = JSON.parse(localStorage.getItem("as-draft")); } catch(e) {}
-  data = draft && draft.settings ? normalize(draft) : clone(published || window.DEFAULT_DATA);
+  data = draft && draft.settings && newer(draft) ? normalize(draft) : clone(published || window.DEFAULT_DATA);
   dirty = JSON.stringify(data) !== JSON.stringify(published || null);
 }
 function changed(rerender){
@@ -222,6 +224,7 @@ async function save(){
       it.src = "media:" + id;
     }
     // 2) publish content
+    data.updated = Date.now();
     btn.textContent = "Publishing…";
     const r = await db(CFG.dataNode, {method:"PUT", auth, body:JSON.stringify(data)});
     if (!r.ok) throw new Error(await errText(r));
