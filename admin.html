@@ -113,12 +113,11 @@ main{padding:18px 0 80px}
   <form class="login-box" id="login-form">
     <img src="assets/logo-white.png" alt="">
     <h1 id="l-title">Admin</h1>
-    <p class="small muted hide" id="l-first">First time here — choose your admin password.</p>
-    <input type="text" autocomplete="username" value="admin" hidden>
-    <label class="f">Password<input id="l-pass" type="password" autocomplete="current-password" required minlength="4"></label>
-    <label class="f hide" id="l-rep-wrap">Repeat password<input id="l-rep" type="password" autocomplete="new-password"></label>
+    <label class="f">Email<input id="l-email" type="email" autocomplete="username" required></label>
+    <label class="f">Password<input id="l-pass" type="password" autocomplete="current-password" required minlength="6"></label>
     <div class="err" id="l-err"></div>
     <button class="btn pri" id="l-btn" type="submit">Open admin</button>
+    <button class="small muted" id="l-forgot" type="button">Forgot password?</button>
     <a class="small muted" href="index.html" style="text-align:center">← Back to website</a>
   </form>
 </div>
@@ -154,21 +153,32 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;
 const clone = o => JSON.parse(JSON.stringify(o));
 const uid = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 
-/* ---------------- simple password (stored as a SHA-256 hash in Firebase "v2_admin") ---------------- */
+/* ---------------- login: Firebase Authentication; the database rules accept changes only from this account ---------------- */
 const demo = false;
-let adminHash = null;
-async function hash(pw){
-  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("amit-portfolio:" + pw));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
+let session = null;   // {token, refresh, until}
+const AUTH_ERR = {INVALID_LOGIN_CREDENTIALS:"Wrong email or password.", EMAIL_NOT_FOUND:"Wrong email or password.", INVALID_PASSWORD:"Wrong email or password.", INVALID_EMAIL:"That email is not valid.", USER_DISABLED:"This account is turned off in Firebase.", TOO_MANY_ATTEMPTS_TRY_LATER:"Too many tries. Wait a few minutes and try again.", WEAK_PASSWORD:"Use at least 6 characters.", CREDENTIAL_TOO_OLD_LOGIN_AGAIN:"Log out, log in again, then change the password."};
+async function authCall(url, body){
+  let r, j = {};
+  try { r = await fetch(url + "?key=" + CFG.apiKey, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)}); }
+  catch(e) { throw new Error("No internet connection. Try again."); }
+  try { j = await r.json(); } catch(e) {}
+  if (!r.ok){ const c = String(j.error?.message || r.status).split(" ")[0], e = new Error(AUTH_ERR[c] || "Login failed: " + c); e.refused = r.status >= 400 && r.status < 500 && r.status !== 429; throw e; }
+  return j;
 }
-async function fetchAdminHash(){ try { const r = await db("v2_admin/hash"); return r.ok ? await r.json() : null; } catch(e) { return null; } }
-async function setPassword(pw){
-  const h = await hash(pw);
-  const r = await db("v2_admin/hash", {method:"PUT", body:JSON.stringify(h)});
-  if (!r.ok) throw new Error("Could not save the password (" + r.status + ").");
-  adminHash = h; try { localStorage.setItem("as-admin", h); } catch(e) {}
+const ID = "https://identitytoolkit.googleapis.com/v1/accounts:";
+function keep(token, refresh, secs){
+  session = {token, refresh, until:Date.now() + (+secs - 120) * 1000};
+  try { localStorage.setItem("as-session", refresh); localStorage.removeItem("as-admin"); } catch(e) {}
 }
-function logout(){ try { localStorage.removeItem("as-admin"); } catch(e) {} location.reload(); }
+async function login(email, password){ const j = await authCall(ID + "signInWithPassword", {email, password, returnSecureToken:true}); keep(j.idToken, j.refreshToken, j.expiresIn); }
+async function renew(refresh){ const j = await authCall("https://securetoken.googleapis.com/v1/token", {grant_type:"refresh_token", refresh_token:refresh}); keep(j.id_token, j.refresh_token, j.expires_in); }
+async function authToken(){
+  if (!session) throw new Error("Log in again to publish.");
+  if (Date.now() > session.until) await renew(session.refresh);
+  return session.token;
+}
+async function setPassword(pw){ const j = await authCall(ID + "update", {idToken:await authToken(), password:pw, returnSecureToken:true}); keep(j.idToken, j.refreshToken, j.expiresIn); }
+function logout(){ try { localStorage.removeItem("as-session"); } catch(e) {} location.reload(); }
 
 /* ---------------- data ---------------- */
 let data, published, publishedMedia = new Set(), dirty = false, tab = "long";
@@ -212,7 +222,7 @@ async function save(){
   if (demo) return toast("Preview mode — log in to publish.", true);
   const btn = $("save"); btn.disabled = true; btn.textContent = "Publishing…";
   try {
-    const auth = undefined;
+    const auth = await authToken();
     // 1) upload new images into the media store
     const pending = ["long","shorts","graphics"].flatMap(c => data[c]).filter(x => x.src?.startsWith("data:"));
     let n = 0;
@@ -241,7 +251,7 @@ async function save(){
     btn.textContent = "Save & publish"; updateStatus();
   }
 }
-async function errText(r){ let j = {}; try { j = await r.json(); } catch(e) {} return r.status === 401 || /permission/i.test(j.error || "") ? "Permission denied by the Firebase database rules." : "Save failed: " + (j.error || r.status); }
+async function errText(r){ let j = {}; try { j = await r.json(); } catch(e) {} return r.status === 401 || /permission/i.test(j.error || "") ? "Not allowed. Log out, log in again and publish once more." : "Save failed: " + (j.error || r.status); }
 
 /* ---------------- helpers ---------------- */
 let tt; function toast(m, bad){ const t = $("toast"); t.textContent = m; t.className = bad ? "bad" : ""; t.style.display = "block"; clearTimeout(tt); tt = setTimeout(() => t.style.display = "none", 3600); }
@@ -432,8 +442,8 @@ async function act(a, el = {dataset:{}}){
   }
   else if (a === "design"){ data.settings.design = d.d; changed(true); toast("Chosen. Press Save & publish to make it live."); }
   else if (a === "pw"){
-    const p1 = prompt("New admin password (at least 4 characters):"); if (p1 === null) return;
-    if (p1.length < 4) return toast("Too short — use at least 4 characters.", true);
+    const p1 = prompt("New admin password (at least 6 characters):"); if (p1 === null) return;
+    if (p1.length < 6) return toast("Too short. Use at least 6 characters.", true);
     if (prompt("Type it again:") !== p1) return toast("The two passwords don't match.", true);
     try { await setPassword(p1); toast("Password changed ✓"); } catch(e) { toast(e.message, true); }
   }
@@ -467,33 +477,23 @@ async function enter(){
   $("view").innerHTML = '<p class="progress">Loading…</p>';
   await loadData(); updateStatus(); render();
 }
-let firstTime = false;
 $("login-form").onsubmit = async e => {
-  e.preventDefault(); $("l-err").textContent = "";
-  const pw = $("l-pass").value;
-  try {
-    if (firstTime){
-      if (pw.length < 4) throw new Error("Use at least 4 characters.");
-      if (pw !== $("l-rep").value) throw new Error("The two passwords don't match.");
-      await setPassword(pw);
-    } else {
-      if (await hash(pw) !== adminHash) throw new Error("Wrong password.");
-      try { localStorage.setItem("as-admin", adminHash); } catch(e) {}
-    }
-    enter();
-  } catch(err) { $("l-err").textContent = err.message; }
+  e.preventDefault(); $("l-err").textContent = ""; const b = $("l-btn"); b.disabled = true;
+  try { await login($("l-email").value.trim(), $("l-pass").value); $("l-pass").value = ""; await enter(); }
+  catch(err) { $("l-err").textContent = err.message; }
+  b.disabled = false;
+};
+$("l-forgot").onclick = async () => {
+  const email = $("l-email").value.trim();
+  if (!email) { $("l-err").textContent = "Type your email first."; return; }
+  try { await authCall(ID + "sendOobCode", {requestType:"PASSWORD_RESET", email}); $("l-err").textContent = "If this email is right, a reset link is on its way. Check spam too."; }
+  catch(err) { $("l-err").textContent = err.message; }
 };
 (async () => {
-  adminHash = await fetchAdminHash();
-  let remembered = null; try { remembered = localStorage.getItem("as-admin"); } catch(e) {}
-  if (adminHash && remembered === adminHash) return enter();   // stays logged in on this device
-  firstTime = !adminHash;
-  if (firstTime){
-    $("l-first").classList.remove("hide"); $("l-rep-wrap").classList.remove("hide");
-    $("l-title").textContent = "Set admin password"; $("l-btn").textContent = "Save password & open";
-    $("l-pass").autocomplete = "new-password";
-  }
-  $("l-pass").focus();
+  let r = null; try { r = localStorage.getItem("as-session"); } catch(e) {}
+  if (r) try { await renew(r); return enter(); }   // stays logged in on this device
+  catch(e) { if (e.refused) try { localStorage.removeItem("as-session"); } catch(x) {} else $("l-err").textContent = e.message; }
+  $("l-email").focus();
 })();
 </script>
 </body>

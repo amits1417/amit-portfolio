@@ -7,34 +7,30 @@
 - `data.js` — default content, used until the first publish from the admin
 - `assets/` — logos, CV, graphics, skill icons
 
-## One-time: allow the new site to save (Firebase rules)
-Firebase console → project **amit-portfolio-f0d71** → Build → Realtime Database → **Rules** tab.
-Replace everything there with this, then press **Publish**:
+## Firebase rules (the lock)
+Firebase console, project **amit-portfolio-f0d71**, Realtime Database, **Rules** tab. Everyone can read the
+website content; only the admin account (by its User UID) can change it. Everything else is closed.
 
 ```json
 {
   "rules": {
-    ".read": true,
-    "v2": { ".write": true },
-    "v2_media": { ".write": true },
-    "v2_admin": { ".write": true },
-    "projects": { ".write": true }, "sections": { ".write": true }, "layout_order": { ".write": true },
-    "software": { ".write": true }, "showreel": { ".write": true }, "services": { ".write": true },
-    "education": { ".write": true }, "timeline": { ".write": true }, "clients": { ".write": true },
-    "theme": { ".write": true }, "custom_colors": { ".write": true }, "last_updated": { ".write": true }
+    "v2": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'dGxGGkJzNjQMv0j1zDkEmJMtaek2'"
+    },
+    "v2_media": {
+      ".read": true,
+      ".write": "auth != null && auth.uid === 'dGxGGkJzNjQMv0j1zDkEmJMtaek2'"
+    }
   }
 }
 ```
-The first four lines are for the new site; the rest keep the old site's editor working.
 
-## Admin password
-- The first time you open `/admin` it asks you to **choose a password** (type it twice).
-- After that, `/admin` asks only for that password. On your own phone/computer it stays logged in until you press "Log out".
-- Change it any time: Admin → Profile → Admin password → Change password.
-- Forgot it? Delete the `v2_admin` entry in the Firebase console (Realtime Database → Data) and open `/admin` again to choose a new one.
-
-Note: this is simple protection, like the old site. The database itself stays open, so a technical person
-could still change it directly. If you ever want it fully locked, Firebase database rules can do that later.
+## Admin login
+- `/admin` opens with the email and password of the account in Firebase, Authentication, Users.
+- It stays logged in on that device until you press "Log out".
+- Change the password: Admin, Profile, Admin password. Forgot it: "Forgot password?" on the login page sends a reset link.
+- If the account is ever deleted and made again, its User UID changes: put the new one in the rules above.
 
 ## Using the admin
 - **Landscape / Shorts:** paste a YouTube link or a Cloudflare R2 `.mp4` link → Add. R2 videos play a muted preview on the site.
