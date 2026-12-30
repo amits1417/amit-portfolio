@@ -172,7 +172,13 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px s
 .xp h3{font-size:15.5px;font-weight:600;line-height:1.3}
 .xp .org{color:var(--muted);font-size:13.5px}
 .xp time{color:var(--faint);font-size:12.5px;white-space:nowrap;grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
-.now{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok);margin-left:6px;vertical-align:2px}
+.now{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,#ff453a 16%,transparent);color:var(--ok);margin-left:6px;vertical-align:2px}
+/* current job: red dot that blinks like a live stream */
+.now{--live:#ff453a;white-space:nowrap;color:var(--live)!important}[data-theme=light] .now{--live:#d92d20}
+.live{display:inline-block;position:relative;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;animation:live 1.2s ease-in-out infinite}
+@keyframes live{0%,100%{opacity:1}50%{opacity:.15}}
+@media(prefers-reduced-motion:no-preference){.live::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);animation:ring 1.2s ease-out infinite}}
+@keyframes ring{from{transform:none;opacity:.6}to{transform:scale(2.6);opacity:0}}
 .edu{margin-top:12px;color:var(--muted);font-size:13.5px}
 .about-cta{margin-top:16px}
 .contact-h{margin-top:44px}
@@ -498,7 +504,7 @@ function render(data){
 
   // the AI note only makes sense when something on the page carries the label
   $("ai-note").hidden = ![...lists.long, ...lists.shorts, ...lists.graphics].some(x => x.ai);
-  $("xp").innerHTML =(data.experience || []).map(x => `<li><h3>${esc(x.role)}${x.now ? '<span class="now">Now</span>' : ""}</h3><time>${esc(x.time)}</time><span class="org">${esc(x.org)}</span></li>`).join("");
+  $("xp").innerHTML =(data.experience || []).map(x => `<li><h3>${esc(x.role)}${x.now ? '<span class="now"><i class="live"></i>Now</span>' : ""}</h3><time>${esc(x.time)}</time><span class="org">${esc(x.org)}</span></li>`).join("");
   wire();
 }
 
