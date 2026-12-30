@@ -3,18 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Amit Sharma — AI Video Editor</title>
-<meta name="description" content="Amit Sharma, AI video editor in Surat, India: AI videos, explainers, ads and reels. Available in Surat or remote.">
-<meta property="og:title" content="Amit Sharma — AI Video Editor">
-<meta property="og:description" content="AI videos, explainers, ads and reels.">
-<meta property="og:image" content="https://amit-portfolio-fresh.vercel.app/assets/og.jpg">
+<title>Amit Sharma | AI Video Editor in Surat, India</title>
+<meta name="description" content="Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.">
+<meta name="author" content="Amit Sharma">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://www.amitsharmavisuals.com/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Amit Sharma">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://www.amitsharmavisuals.com/">
+<meta property="og:title" content="Amit Sharma | AI Video Editor in Surat, India">
+<meta property="og:description" content="Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.">
+<meta property="og:image" content="https://www.amitsharmavisuals.com/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
+<meta property="og:image:alt" content="Amit Sharma, video editor and AI content creator">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://www.amitsharmavisuals.com/">
+<meta name="twitter:title" content="Amit Sharma | AI Video Editor in Surat, India">
+<meta name="twitter:description" content="Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.">
+<meta name="twitter:image" content="https://www.amitsharmavisuals.com/assets/og.jpg?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.amitsharmavisuals.com/#website", "url": "https://www.amitsharmavisuals.com/", "name": "Amit Sharma", "alternateName": "Amit Sharma Visuals", "inLanguage": "en"}, {"@type": "ProfilePage", "@id": "https://www.amitsharmavisuals.com/#page", "url": "https://www.amitsharmavisuals.com/", "name": "Amit Sharma | AI Video Editor in Surat, India", "description": "Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.", "inLanguage": "en", "isPartOf": {"@id": "https://www.amitsharmavisuals.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.amitsharmavisuals.com/assets/og.jpg?v=2", "width": 1200, "height": 630}, "mainEntity": {"@id": "https://www.amitsharmavisuals.com/#person"}}, {"@type": "Person", "@id": "https://www.amitsharmavisuals.com/#person", "name": "Amit Sharma", "url": "https://www.amitsharmavisuals.com/", "jobTitle": "Senior Video Editor and AI Content Creator", "description": "Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.", "address": {"@type": "PostalAddress", "addressLocality": "Surat", "addressRegion": "Gujarat", "addressCountry": "IN"}, "worksFor": {"@type": "Organization", "name": "Code Elevator", "url": "https://codeelevatorsolutions.com/"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "C. K. Pithawala College of Engineering and Technology"}, "knowsLanguage": ["English", "Hindi", "Gujarati"], "knowsAbout": ["Video editing", "AI video creation", "Motion graphics", "Explainer videos", "Meta Ads videos", "YouTube Shorts and reels", "AI product photography", "Adobe Premiere Pro", "Adobe After Effects", "DaVinci Resolve"], "sameAs": ["https://www.linkedin.com/in/amits1417"]}]}</script>
+<link rel="preload" as="image" href="assets/showreel_cover.jpg" fetchpriority="high">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -385,6 +396,7 @@ header,.menu{background:var(--glass-strong)}
     <div class="wrap exp-grid">
       <div>
         <div class="sh"><h2>Experience</h2></div>
+        <p class="st-sub">I am Amit Sharma, a video editor and AI content creator in Surat, India. I make AI videos, explainers, Meta Ads, reels and YouTube Shorts, on-site or remote.</p>
         <ol class="xp" id="xp"></ol>
         <p class="edu" data-t="education"></p>
         <a class="btn btn-primary about-cta" target="_blank" rel="noopener" data-href="cv">Download CV
@@ -459,15 +471,17 @@ let lists = {};   // visible items per category
 let shown = 0;
 
 function cardHTML(cat, it, i){
+  const alt = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1} by Amit Sharma`;
   const k = kind(it.src), ai = it.ai ? '<span class="ai-tag">AI</span>' : "";
   let m;
-  if (k.t === "yt") m = `<img src="https://i.ytimg.com/vi/${esc(k.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async">`;
+  if (k.t === "yt") m = `<img src="https://i.ytimg.com/vi/${esc(k.id)}/hqdefault.jpg" alt="${alt}" loading="lazy" decoding="async">`;
   // R2 videos: the card loops the small silent preview (pv) when there is one; the poster shows until it plays
   else if (k.t === "video") m = `<video class="pv" data-src="${esc(it.pv || k.url)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="none"></video>`;
-  else if (k.t === "media") m = `<img data-media="${esc(k.id)}" alt="">`;
-  else m = `<img src="${esc(k.url)}" alt="" loading="lazy" decoding="async">`;
+  else if (k.t === "media") m = `<img data-media="${esc(k.id)}" alt="${alt}">`;
+  else m = `<img src="${esc(k.url)}" alt="${alt}" loading="lazy" decoding="async">`;
   const style = cat === "graphics" ? ` style="--ar:1/${+it.r || 1}"` : "";
-  const label = cat === "graphics" ? `Graphic ${i+1}` : `Play video ${i+1}`;
+  const what = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1}`;
+  const label = cat === "graphics" ? `Open ${what}` : `Play ${what}`;
   return `<button class="card" data-cat="${cat}" data-i="${i}"${cat === "graphics" ? ` data-shape="${(+it.r || 1).toFixed(2)}"` : ""} aria-label="${label}"><div class="thumb"${style}>${m}${ai}${cat !== "graphics" ? PLAY : ""}</div></button>`;
 }
 
@@ -498,7 +512,7 @@ function render(data){
   $("g-graphics").innerHTML = ""; shown = 0; moreGfx();
 
   const brand = c => (String(c).toUpperCase() === "#FFFFFF" ? "var(--text)" : c);
-  $("sk-grid").innerHTML = (data.skills || []).map(g => `<div class="sk-card" style="--c:${esc(g.color)}"><div class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon] || ICONS.gear}</svg>${esc(g.name)}</div><div class="sk-list">${
+  $("sk-grid").innerHTML = (data.skills || []).map(g => `<div class="sk-card" style="--c:${esc(g.color)}"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon] || ICONS.gear}</svg>${esc(g.name)}</h3><div class="sk-list">${
     (g.tools || []).map(t => `<div class="sk-row" style="--b:${esc(brand(t.c))}"><span class="logo">${t.i ? `<img src="${esc(t.i)}" alt="" loading="lazy">` : `<b>${esc((t.n||"?")[0])}</b>`}</span><span class="sk-name">${esc(t.n)}</span><span class="segs" role="img" aria-label="${+t.l || 0} of 5">${[1,2,3,4,5].map(k => `<i${k <= t.l ? ' class="on"' : ""}></i>`).join("")}</span></div>`).join("")
   }</div></div>`).join("");
 
@@ -628,7 +642,7 @@ async function openItem(cat, i){
   lbm.className = "lb-media" + (cat === "shorts" ? " v" : cat === "graphics" ? " img" : "");
   if (k.t === "yt") lbm.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(k.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
   else if (k.t === "video") lbm.innerHTML = `<video src="${esc(k.url)}"${list[i].poster ? ` poster="${esc(list[i].poster)}"` : ""} controls autoplay playsinline></video>`;
-  else { const u = k.t === "media" ? await mediaUrl(k.id) : k.url; lbm.innerHTML = `<img src="${esc(u)}" alt="">`; }
+  else { const u = k.t === "media" ? await mediaUrl(k.id) : k.url; lbm.innerHTML = `<img src="${esc(u)}" alt="Graphic design by Amit Sharma">`; }
   cap.textContent = cat === "reel" ? (D.settings.showreel.title || "") : `${i+1} / ${list.length}`;
   $("lb-prev").hidden = $("lb-next").hidden = cat === "reel";
   if (!lb.open){ playRow([]); lb.showModal(); }

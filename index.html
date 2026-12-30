@@ -3,18 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Amit Sharma — AI Video Editor</title>
-<meta name="description" content="Amit Sharma, AI video editor in Surat, India: AI videos, explainers, ads and reels. Available in Surat or remote.">
-<meta property="og:title" content="Amit Sharma — AI Video Editor">
-<meta property="og:description" content="AI videos, explainers, ads and reels.">
-<meta property="og:image" content="https://amit-portfolio-fresh.vercel.app/assets/og.jpg">
+<title>Amit Sharma | AI Video Editor in Surat, India</title>
+<meta name="description" content="Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.">
+<meta name="author" content="Amit Sharma">
+<meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://www.amitsharmavisuals.com/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Amit Sharma">
+<meta property="og:locale" content="en_IN">
+<meta property="og:url" content="https://www.amitsharmavisuals.com/">
+<meta property="og:title" content="Amit Sharma | AI Video Editor in Surat, India">
+<meta property="og:description" content="Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.">
+<meta property="og:image" content="https://www.amitsharmavisuals.com/assets/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:type" content="website">
+<meta property="og:image:alt" content="Amit Sharma, video editor and AI content creator">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://www.amitsharmavisuals.com/">
+<meta name="twitter:title" content="Amit Sharma | AI Video Editor in Surat, India">
+<meta name="twitter:description" content="Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.">
+<meta name="twitter:image" content="https://www.amitsharmavisuals.com/assets/og.jpg?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://www.amitsharmavisuals.com/#website", "url": "https://www.amitsharmavisuals.com/", "name": "Amit Sharma", "alternateName": "Amit Sharma Visuals", "inLanguage": "en"}, {"@type": "ProfilePage", "@id": "https://www.amitsharmavisuals.com/#page", "url": "https://www.amitsharmavisuals.com/", "name": "Amit Sharma | AI Video Editor in Surat, India", "description": "Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.", "inLanguage": "en", "isPartOf": {"@id": "https://www.amitsharmavisuals.com/#website"}, "primaryImageOfPage": {"@type": "ImageObject", "url": "https://www.amitsharmavisuals.com/assets/og.jpg?v=2", "width": 1200, "height": 630}, "mainEntity": {"@id": "https://www.amitsharmavisuals.com/#person"}}, {"@type": "Person", "@id": "https://www.amitsharmavisuals.com/#person", "name": "Amit Sharma", "url": "https://www.amitsharmavisuals.com/", "jobTitle": "Senior Video Editor and AI Content Creator", "description": "Amit Sharma is a video editor and AI content creator in Surat, India. See AI videos, explainers, Meta Ads, reels and graphics. Available on-site or remote.", "address": {"@type": "PostalAddress", "addressLocality": "Surat", "addressRegion": "Gujarat", "addressCountry": "IN"}, "worksFor": {"@type": "Organization", "name": "Code Elevator", "url": "https://codeelevatorsolutions.com/"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "C. K. Pithawala College of Engineering and Technology"}, "knowsLanguage": ["English", "Hindi", "Gujarati"], "knowsAbout": ["Video editing", "AI video creation", "Motion graphics", "Explainer videos", "Meta Ads videos", "YouTube Shorts and reels", "AI product photography", "Adobe Premiere Pro", "Adobe After Effects", "DaVinci Resolve"], "sameAs": ["https://www.linkedin.com/in/amits1417"]}]}</script>
+<link rel="preload" as="image" href="assets/showreel_cover.jpg" fetchpriority="high">
 <meta name="theme-color" content="#0a0a0b">
-<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -418,6 +429,8 @@ header{border-bottom:0}
 /* the name: film-poster font */
 .hero h1{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:.005em;text-transform:uppercase;line-height:.92;font-size:clamp(84px,9.75vw,140px)}
 @media(max-width:759px){.hero h1{font-size:clamp(84px,28vw,150px)}}
+/* white text on blue is easy to read */
+.btn-wa,.btn-primary,.bar .go{background:#2563eb}
 
 </style>
 </head>
@@ -447,15 +460,15 @@ header{border-bottom:0}
 
 <main>
   <section class="hero"><div class="reel" id="reel-box">
-        <video id="reel" muted loop playsinline preload="metadata"></video>
+        <video id="reel" poster="assets/showreel_cover.jpg" muted loop playsinline preload="metadata"></video>
         <div class="reel-bar">
-          <span class="chip-dark"><span class="ai-tag">AI</span><span id="reel-title"></span></span>
+          <span class="chip-dark"><span class="ai-tag">AI</span><span id="reel-title">AI Avatar Introduction</span></span>
           <button class="chip-dark" id="unmute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4zM23 9l-6 6M17 9l6 6"/></svg><span>Sound</span></button>
         </div>
-      </div><div class="wrap hero-top"><div class="hero-main"><h1 data-t="name">Amit Sharma</h1><p class="what">Video editor and AI content creator</p><p class="tags" data-t="tags"></p><p class="where" data-t="available"></p></div><div class="hero-cta"><button class="btn only-m" id="watch" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Watch reel</button>
-          <a target="_blank" rel="noopener" class="btn btn-wa" data-href="wa">WhatsApp me</a>
-          <a target="_blank" rel="noopener" class="btn btn-ghost" data-href="cv">Download CV</a>
-        </div></div><div class="wrap"><div class="stats" id="stats"></div></div></section>
+      </div><div class="wrap hero-top"><div class="hero-main"><h1 data-t="name">Amit Sharma</h1><p class="what">Video editor and AI content creator</p><p class="tags" data-t="tags">AI videos · Explainers · Ads · Reels</p><p class="where" data-t="available">Available · Surat or Remote</p></div><div class="hero-cta"><button class="btn only-m" id="watch" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg>Watch reel</button>
+          <a target="_blank" rel="noopener" class="btn btn-wa" data-href="wa" href="https://wa.me/918866414870?text=Hi%20Amit%2C%20I%20saw%20your%20portfolio.">WhatsApp me</a>
+          <a target="_blank" rel="noopener" class="btn btn-ghost" data-href="cv" href="assets/Amit_Sharma_CV.pdf?v=5">Download CV</a>
+        </div></div><div class="wrap"><div class="stats" id="stats"><div class="stat"><b>500+</b><span>videos</span></div><div class="stat"><b>15+</b><span>AI tools</span></div><div class="stat"><b>4</b><span>channels</span></div><div class="stat"><b>4+</b><span>years</span></div></div></div></section>
 
   <section id="work" style="padding-top:28px">
     <div class="wrap">
@@ -480,7 +493,7 @@ header{border-bottom:0}
   <section id="skills" class="skills">
     <div class="wrap">
       <div class="sh"><h2>Skills &amp; software</h2></div>
-      <div class="sk-grid" id="sk-grid"></div>
+      <div class="sk-grid" id="sk-grid"><div class="sk-card" style="--c:#9b7bff"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"></rect><path d="M9 9h6v6H9zM9 1v4M15 1v4M9 19v4M15 19v4M1 9h4M1 15h4M19 9h4M19 15h4"></path></svg>AI Tools</h3><div class="sk-list"><div class="sk-row" style="--b:#c8ff3d"><span class="logo"><b>H</b></span><span class="sk-name">Higgsfield</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#5ab0ff"><span class="logo"><b>T</b></span><span class="sk-name">Topaz Video AI</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#74AA9C"><span class="logo"><img src="assets/icons/soft_11.png" alt="" loading="lazy"></span><span class="sk-name">HeyGen</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:var(--text)"><span class="logo"><img src="assets/icons/soft_30.png" alt="" loading="lazy"></span><span class="sk-name">Runway</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:var(--text)"><span class="logo"><img src="assets/icons/soft_29.png" alt="" loading="lazy"></span><span class="sk-name">Midjourney</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:#4285F4"><span class="logo"><img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" alt="" loading="lazy"></span><span class="sk-name">Google Veo</span><span class="segs" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="sk-row" style="--b:#4285F4"><span class="logo"><img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" alt="" loading="lazy"></span><span class="sk-name">Google Flow</span><span class="segs" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="sk-row" style="--b:#FEE75C"><span class="logo"><img src="assets/icons/soft_19.svg" alt="" loading="lazy"></span><span class="sk-name">ElevenLabs</span><span class="segs" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="sk-row" style="--b:#5b6bff"><span class="logo"><img src="assets/icons/soft_18.png" alt="" loading="lazy"></span><span class="sk-name">Narakeet</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#00A67E"><span class="logo"><img src="assets/icons/soft_12.svg" alt="" loading="lazy"></span><span class="sk-name">ChatGPT</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:#1A73E8"><span class="logo"><img src="assets/icons/soft_13.png" alt="" loading="lazy"></span><span class="sk-name">Gemini</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:var(--text)"><span class="logo"><img src="https://cdn.simpleicons.org/x/ffffff" alt="" loading="lazy"></span><span class="sk-name">Grok</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#FF4D4D"><span class="logo"><b>G</b></span><span class="sk-name">GenTube</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:#1DB954"><span class="logo"><b>O</b></span><span class="sk-name">OpenFM</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#1A73E8"><span class="logo"><b>G</b></span><span class="sk-name">Google Antigravity</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div></div></div><div class="sk-card" style="--c:#4d94ff"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"></rect><path d="m16 10 6-3v10l-6-3"></path></svg>Video Editing</h3><div class="sk-list"><div class="sk-row" style="--b:#9999FF"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg" alt="" loading="lazy"></span><span class="sk-name">Adobe Premiere Pro</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#00C4CC"><span class="logo"><img src="assets/icons/soft_28.png" alt="" loading="lazy"></span><span class="sk-name">CapCut</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#00C4CC"><span class="logo"><img src="assets/icons/soft_3.png" alt="" loading="lazy"></span><span class="sk-name">Filmora</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#4285F4"><span class="logo"><img src="assets/icons/soft_1784788948308.png" alt="" loading="lazy"></span><span class="sk-name">ProShow Producer</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#D291FF"><span class="logo"><img src="https://upload.wikimedia.org/wikipedia/commons/c/cb/Adobe_After_Effects_CC_icon.svg" alt="" loading="lazy"></span><span class="sk-name">Adobe After Effects</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:#FF9A00"><span class="logo"><img src="assets/icons/soft_4.png" alt="" loading="lazy"></span><span class="sk-name">DaVinci Resolve</span><span class="segs" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div><div class="sk-row" style="--b:#FF3366"><span class="logo"><img src="assets/icons/soft_27.png" alt="" loading="lazy"></span><span class="sk-name">Final Cut Pro</span><span class="segs" role="img" aria-label="1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></span></div></div></div><div class="sk-card" style="--c:#22d3ee"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r="1.5"></circle><circle cx="17.5" cy="10.5" r="1.5"></circle><circle cx="8.5" cy="7.5" r="1.5"></circle><circle cx="6.5" cy="12.5" r="1.5"></circle><path d="M12 2a10 10 0 0 0 0 20c1 0 1.7-.8 1.7-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7h2A5.6 5.6 0 0 0 22 10.6C22 5.8 17.5 2 12 2z"></path></svg>Graphics Design</h3><div class="sk-list"><div class="sk-row" style="--b:#00C4CC"><span class="logo"><img src="https://www.vectorlogo.zone/logos/canva/canva-icon.svg" alt="" loading="lazy"></span><span class="sk-name">Canva</span><span class="segs" role="img" aria-label="5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span></div><div class="sk-row" style="--b:#31A8FF"><span class="logo"><img src="assets/icons/soft_5.png" alt="" loading="lazy"></span><span class="sk-name">Adobe Photoshop</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#FFB900"><span class="logo"><img src="assets/icons/soft_7.png" alt="" loading="lazy"></span><span class="sk-name">CorelDRAW</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#FF4D4D"><span class="logo"><img src="assets/icons/soft_9.png" alt="" loading="lazy"></span><span class="sk-name">Adobe Express</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#FF9A00"><span class="logo"><img src="https://www.vectorlogo.zone/logos/adobe_illustrator/adobe_illustrator-icon.svg" alt="" loading="lazy"></span><span class="sk-name">Adobe Illustrator</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:#F24E1E"><span class="logo"><img src="assets/icons/soft_10.svg" alt="" loading="lazy"></span><span class="sk-name">Figma</span><span class="segs" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div></div></div><div class="sk-card" style="--c:#f5a524"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg>Other Tools</h3><div class="sk-list"><div class="sk-row" style="--b:var(--text)"><span class="logo"><img src="assets/icons/soft_21.svg" alt="" loading="lazy"></span><span class="sk-name">OBS Studio</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#09D261"><span class="logo"><img src="assets/icons/soft_22.png" alt="" loading="lazy"></span><span class="sk-name">Streamlabs</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#D83B01"><span class="logo"><img src="https://www.vectorlogo.zone/logos/microsoft/microsoft-icon.svg" alt="" loading="lazy"></span><span class="sk-name">Microsoft Office</span><span class="segs" role="img" aria-label="4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span></div><div class="sk-row" style="--b:#5b6bff"><span class="logo"><img src="assets/icons/soft_25.svg" alt="" loading="lazy"></span><span class="sk-name">Audacity</span><span class="segs" role="img" aria-label="3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span></div><div class="sk-row" style="--b:#E87D0D"><span class="logo"><img src="https://www.vectorlogo.zone/logos/blender/blender-icon.svg" alt="" loading="lazy"></span><span class="sk-name">Blender</span><span class="segs" role="img" aria-label="2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></span></div></div></div></div>
     </div>
   </section>
 
@@ -488,29 +501,30 @@ header{border-bottom:0}
     <div class="wrap exp-grid">
       <div>
         <div class="sh"><h2>Experience</h2></div>
-        <ol class="xp" id="xp"></ol>
-        <p class="edu" data-t="education"></p>
-        <a class="btn btn-primary about-cta" target="_blank" rel="noopener" data-href="cv">Download CV
+        <p class="st-sub">I am Amit Sharma, a video editor and AI content creator in Surat, India. I make AI videos, explainers, Meta Ads, reels and YouTube Shorts, on-site or remote.</p>
+        <ol class="xp" id="xp"><li><h3>Senior Video Editor and AI Content Creator<span class="now"><i class="live"></i>Now</span></h3><time>Nov 2025 – now</time><span class="org">Code Elevator, Surat</span></li><li><h3>Digital Studio Manager and Video Editor</h3><time>Sep – Nov 2025</time><span class="org">Gujarat Career Academy, Surat</span></li><li><h3>Digital Studio Manager and Senior Video Editor</h3><time>2022 – 2025</time><span class="org">Yuva Upnishad Foundation, Surat</span></li><li><h3>Content Developer</h3><time>2020 – 2022</time><span class="org">Yuva Upnishad Publication, Surat</span></li></ol>
+        <p class="edu" data-t="education">B.E. Mechanical Engineering · C.K. Pithawala College, Surat (GTU) · 2015</p>
+        <a class="btn btn-primary about-cta" target="_blank" rel="noopener" data-href="cv" href="assets/Amit_Sharma_CV.pdf?v=5">Download CV
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg></a>
       </div>
       <div class="st-row" id="b-stores">
         <div class="sh"><h2>Online stores I work on</h2></div>
         <p class="st-sub">AI product photos, videos and Meta Ads for three online saree stores.</p>
-        <div class="stores" id="g-stores"></div>
+        <div class="stores" id="g-stores"><a class="way" href="https://arinthra.com/" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><div><b>Arinthra</b><small>arinthra.com</small></div><span class="arr">↗</span></a><a class="way" href="https://houseofsilk.in/" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><div><b>House of Silk</b><small>houseofsilk.in</small></div><span class="arr">↗</span></a><a class="way" href="https://varnikadesigner.com/" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5zM9 8V6a3 3 0 0 1 6 0v2"></path></svg></span><div><b>Varnika Designer</b><small>varnikadesigner.com</small></div><span class="arr">↗</span></a></div>
       </div>
       <div id="contact" style="scroll-margin-top:calc(var(--hdr) + 8px)">
         <div class="sh contact-h"><h2>Let's work together</h2></div>
         <div class="ways">
-          <a class="way wa" target="_blank" rel="noopener" data-href="wa">
+          <a class="way wa" target="_blank" rel="noopener" data-href="wa" href="https://wa.me/918866414870?text=Hi%20Amit%2C%20I%20saw%20your%20portfolio.">
             <span class="wi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg></span>
-            <div><small>WhatsApp</small><b data-t="phone"></b></div><span class="arr">→</span></a>
-          <a class="way" data-href="mail">
+            <div><small>WhatsApp</small><b data-t="phone">+91 88664 14870</b></div><span class="arr">→</span></a>
+          <a class="way" data-href="mail" href="mailto:amits1417@gmail.com">
             <span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
-            <div><small>Email</small><b data-t="email"></b></div><span class="arr">→</span></a>
-          <a class="way" data-href="tel">
+            <div><small>Email</small><b data-t="email">amits1417@gmail.com</b></div><span class="arr">→</span></a>
+          <a class="way" data-href="tel" href="tel:+918866414870">
             <span class="wi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span>
-            <div><small>Call</small><b data-t="phone"></b></div><span class="arr">→</span></a>
-          <a class="way" target="_blank" rel="noopener" data-href="li">
+            <div><small>Call</small><b data-t="phone">+91 88664 14870</b></div><span class="arr">→</span></a>
+          <a class="way" target="_blank" rel="noopener" data-href="li" href="https://www.linkedin.com/in/amits1417">
             <span class="wi"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6c.6-1 1.9-1.9 3.8-1.9 3.6 0 4.4 2.3 4.4 5.4V21h-4v-5.700c0-1.400-.1-3-1.900-3s-2.100 1.400-2.100 2.900V21h-4z"/></svg></span>
             <div><small>LinkedIn</small><b>amits1417</b></div><span class="arr">→</span></a>
         </div>
@@ -522,11 +536,11 @@ header{border-bottom:0}
 <footer>
   <div class="wrap">
     <p class="ai-note" id="ai-note"><span class="ai-tag">AI</span>This label means AI tools were used to make that video.</p>
-    <div class="foot"><span id="copy"></span><a href="#">Back to top ↑</a></div>
+    <div class="foot"><span id="copy">© 2026 Amit Sharma · Surat, India</span><a href="#">Back to top ↑</a></div>
   </div>
 </footer>
 
-<nav class="bar" aria-label="Quick menu"><a href="#b-long"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=2 y=5 width=20 height=14 rx=2 /><path d='m10 9 5 3-5 3z'/></svg>Videos</a><a href="#b-shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=6 y=2 width=12 height=20 rx=2 /><path d='m10.500 9 4 3-4 3z'/></svg>Reels</a><a href="#b-graphics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=3 y=3 width=18 height=18 rx=2 /><circle cx=9 cy=9 r=2 /><path d='m21 15-5-5L5 21'/></svg>Graphics</a><a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d='M4 6h9M19 6h1M4 12h1M11 12h9M4 18h9M19 18h1'/><circle cx=16 cy=6 r=2.500 /><circle cx=8 cy=12 r=2.500 /><circle cx=16 cy=18 r=2.500 /></svg>Skills</a><a href="#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=2 y=7 width=20 height=14 rx=2 /><path d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20'/></svg>Experience</a><a class="go" target="_blank" rel="noopener" data-href="wa"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp</a></nav>
+<nav class="bar" aria-label="Quick menu"><a href="#b-long"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=2 y=5 width=20 height=14 rx=2 /><path d='m10 9 5 3-5 3z'/></svg>Videos</a><a href="#b-shorts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=6 y=2 width=12 height=20 rx=2 /><path d='m10.500 9 4 3-4 3z'/></svg>Reels</a><a href="#b-graphics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=3 y=3 width=18 height=18 rx=2 /><circle cx=9 cy=9 r=2 /><path d='m21 15-5-5L5 21'/></svg>Graphics</a><a href="#skills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d='M4 6h9M19 6h1M4 12h1M11 12h9M4 18h9M19 18h1'/><circle cx=16 cy=6 r=2.500 /><circle cx=8 cy=12 r=2.500 /><circle cx=16 cy=18 r=2.500 /></svg>Skills</a><a href="#experience"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x=2 y=7 width=20 height=14 rx=2 /><path d='M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 13h20'/></svg>Experience</a><a class="go" target="_blank" rel="noopener" data-href="wa" href="https://wa.me/918866414870?text=Hi%20Amit%2C%20I%20saw%20your%20portfolio."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>WhatsApp</a></nav>
 
 <dialog id="lb" aria-label="Media viewer">
   <div class="lb">
@@ -569,15 +583,17 @@ let lists = {};   // visible items per category
 let shown = 0;
 
 function cardHTML(cat, it, i){
+  const alt = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1} by Amit Sharma`;
   const k = kind(it.src), ai = it.ai ? '<span class="ai-tag">AI</span>' : "";
   let m;
-  if (k.t === "yt") m = `<img src="https://i.ytimg.com/vi/${esc(k.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async">`;
+  if (k.t === "yt") m = `<img src="https://i.ytimg.com/vi/${esc(k.id)}/hqdefault.jpg" alt="${alt}" loading="lazy" decoding="async">`;
   // R2 videos: the card loops the small silent preview (pv) when there is one; the poster shows until it plays
   else if (k.t === "video") m = `<video class="pv" data-src="${esc(it.pv || k.url)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="none"></video>`;
-  else if (k.t === "media") m = `<img data-media="${esc(k.id)}" alt="">`;
-  else m = `<img src="${esc(k.url)}" alt="" loading="lazy" decoding="async">`;
+  else if (k.t === "media") m = `<img data-media="${esc(k.id)}" alt="${alt}">`;
+  else m = `<img src="${esc(k.url)}" alt="${alt}" loading="lazy" decoding="async">`;
   const style = cat === "graphics" ? ` style="--ar:1/${+it.r || 1}"` : "";
-  const label = cat === "graphics" ? `Graphic ${i+1}` : `Play video ${i+1}`;
+  const what = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1}`;
+  const label = cat === "graphics" ? `Open ${what}` : `Play ${what}`;
   return `<button class="card" data-cat="${cat}" data-i="${i}"${cat === "graphics" ? ` data-shape="${(+it.r || 1).toFixed(2)}"` : ""} aria-label="${label}"><div class="thumb"${style}>${m}${ai}${cat !== "graphics" ? PLAY : ""}</div></button>`;
 }
 
@@ -608,7 +624,7 @@ function render(data){
   $("g-graphics").innerHTML = ""; shown = 0; moreGfx();
 
   const brand = c => (String(c).toUpperCase() === "#FFFFFF" ? "var(--text)" : c);
-  $("sk-grid").innerHTML = (data.skills || []).map(g => `<div class="sk-card" style="--c:${esc(g.color)}"><div class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon] || ICONS.gear}</svg>${esc(g.name)}</div><div class="sk-list">${
+  $("sk-grid").innerHTML = (data.skills || []).map(g => `<div class="sk-card" style="--c:${esc(g.color)}"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon] || ICONS.gear}</svg>${esc(g.name)}</h3><div class="sk-list">${
     (g.tools || []).map(t => `<div class="sk-row" style="--b:${esc(brand(t.c))}"><span class="logo">${t.i ? `<img src="${esc(t.i)}" alt="" loading="lazy">` : `<b>${esc((t.n||"?")[0])}</b>`}</span><span class="sk-name">${esc(t.n)}</span><span class="segs" role="img" aria-label="${+t.l || 0} of 5">${[1,2,3,4,5].map(k => `<i${k <= t.l ? ' class="on"' : ""}></i>`).join("")}</span></div>`).join("")
   }</div></div>`).join("");
 
@@ -746,7 +762,7 @@ async function openItem(cat, i){
   lbm.className = "lb-media" + (cat === "shorts" ? " v" : cat === "graphics" ? " img" : "");
   if (k.t === "yt") lbm.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(k.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
   else if (k.t === "video") lbm.innerHTML = `<video src="${esc(k.url)}"${list[i].poster ? ` poster="${esc(list[i].poster)}"` : ""} controls autoplay playsinline></video>`;
-  else { const u = k.t === "media" ? await mediaUrl(k.id) : k.url; lbm.innerHTML = `<img src="${esc(u)}" alt="">`; }
+  else { const u = k.t === "media" ? await mediaUrl(k.id) : k.url; lbm.innerHTML = `<img src="${esc(u)}" alt="Graphic design by Amit Sharma">`; }
   cap.textContent = cat === "reel" ? (D.settings.showreel.title || "") : `${i+1} / ${list.length}`;
   $("lb-prev").hidden = $("lb-next").hidden = cat === "reel";
   if (!lb.open){ playRow([]); lb.showModal(); }
