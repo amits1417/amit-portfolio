@@ -466,17 +466,24 @@ function mediaUrl(id){
   return mediaCache[id];
 }
 
+// logos kept on this site instead of other servers (no cookies, faster)
+const LOGOS = {"Adobe_Premiere_Pro_CC_icon":"premiere", "Adobe_After_Effects_CC_icon":"after-effects", "adobe_illustrator-icon":"illustrator", "blender-icon":"blender", "canva-icon":"canva", "google-icon":"google", "microsoft-icon":"microsoft"};
+const logoUrl = u => { const m = /^https:\/\/(?:upload\.wikimedia\.org|www\.vectorlogo\.zone)\/.*\/([^/]+)\.svg$/.exec(u); return m && LOGOS[m[1]] ? `assets/logos/${LOGOS[m[1]]}.svg` : u; };
+// small previews for videos added in the admin without one (see PREVIEWS in data.js)
+const small = it => ({...(window.PREVIEWS || {})[it.src], ...it});
+
 let D;            // current data
 let lists = {};   // visible items per category
 let shown = 0;
 
 function cardHTML(cat, it, i){
+  it = small(it);
   const alt = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1} by Amit Sharma`;
   const k = kind(it.src), ai = it.ai ? '<span class="ai-tag">AI</span>' : "";
   let m;
   if (k.t === "yt") m = `<img src="https://i.ytimg.com/vi/${esc(k.id)}/hqdefault.jpg" alt="${alt}" loading="lazy" decoding="async">`;
   // R2 videos: the card loops the small silent preview (pv) when there is one; the poster shows until it plays
-  else if (k.t === "video") m = `<video class="pv" data-src="${esc(it.pv || k.url)}"${it.poster ? ` poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="none"></video>`;
+  else if (k.t === "video") m = `<video class="pv" data-src="${esc(it.pv || k.url)}"${it.poster ? ` data-poster="${esc(it.poster)}"` : ""} muted loop playsinline preload="none"></video>`;
   else if (k.t === "media") m = `<img data-media="${esc(k.id)}" alt="${alt}">`;
   else m = `<img src="${esc(k.url)}" alt="${alt}" loading="lazy" decoding="async">`;
   const style = cat === "graphics" ? ` style="--ar:1/${+it.r || 1}"` : "";
@@ -513,7 +520,7 @@ function render(data){
 
   const brand = c => (String(c).toUpperCase() === "#FFFFFF" ? "var(--text)" : c);
   $("sk-grid").innerHTML = (data.skills || []).map(g => `<div class="sk-card" style="--c:${esc(g.color)}"><h3 class="sk-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[g.icon] || ICONS.gear}</svg>${esc(g.name)}</h3><div class="sk-list">${
-    (g.tools || []).map(t => `<div class="sk-row" style="--b:${esc(brand(t.c))}"><span class="logo">${t.i ? `<img src="${esc(t.i)}" alt="" loading="lazy">` : `<b>${esc((t.n||"?")[0])}</b>`}</span><span class="sk-name">${esc(t.n)}</span><span class="segs" role="img" aria-label="${+t.l || 0} of 5">${[1,2,3,4,5].map(k => `<i${k <= t.l ? ' class="on"' : ""}></i>`).join("")}</span></div>`).join("")
+    (g.tools || []).map(t => `<div class="sk-row" style="--b:${esc(brand(t.c))}"><span class="logo">${t.i ? `<img src="${esc(logoUrl(t.i))}" alt="" loading="lazy">` : `<b>${esc((t.n||"?")[0])}</b>`}</span><span class="sk-name">${esc(t.n)}</span><span class="segs" role="img" aria-label="${+t.l || 0} of 5">${[1,2,3,4,5].map(k => `<i${k <= t.l ? ' class="on"' : ""}></i>`).join("")}</span></div>`).join("")
   }</div></div>`).join("");
 
   // the AI note only makes sense when something on the page carries the label
@@ -574,7 +581,7 @@ async function gfxSwap(c){
   setTimeout(() => old?.remove(), 950);
   th.querySelector(".ai-tag")?.remove();
   if (it.ai) th.insertAdjacentHTML("beforeend", '<span class="ai-tag">AI</span>');
-  c.dataset.i = i; c.setAttribute("aria-label", `Graphic ${i + 1}`);
+  c.dataset.i = i; { const w = `${lists.graphics[i].ai ? "AI " : ""}graphic design ${i + 1}`; c.setAttribute("aria-label", `Open ${w}`); c.querySelectorAll("img").forEach(m => m.alt = `${w} by Amit Sharma`); }
   gfxQueue(c);
 }
 new IntersectionObserver(([e]) => { gfxOn = e.isIntersecting; gfxOn ? gfxStart() : gfxStop(); }).observe($("g-graphics"));
@@ -585,6 +592,7 @@ const lb = $("lb");
 const near = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const el = e.target; near.unobserve(el);
+  if (el.dataset.poster) el.poster = el.dataset.poster;
   if (el.dataset.media) mediaUrl(el.dataset.media).then(u => { if (u) el.src = u; });
   else if (el.dataset.src && !el.src){ el.preload = "metadata"; el.src = el.dataset.src; }
 }), {rootMargin:"300px"});
@@ -641,7 +649,7 @@ async function openItem(cat, i){
   const k = kind(list[i].src);
   lbm.className = "lb-media" + (cat === "shorts" ? " v" : cat === "graphics" ? " img" : "");
   if (k.t === "yt") lbm.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(k.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
-  else if (k.t === "video") lbm.innerHTML = `<video src="${esc(k.url)}"${list[i].poster ? ` poster="${esc(list[i].poster)}"` : ""} controls autoplay playsinline></video>`;
+  else if (k.t === "video") lbm.innerHTML = `<video src="${esc(k.url)}"${small(list[i]).poster ? ` poster="${esc(small(list[i]).poster)}"` : ""} controls autoplay playsinline></video>`;
   else { const u = k.t === "media" ? await mediaUrl(k.id) : k.url; lbm.innerHTML = `<img src="${esc(u)}" alt="Graphic design by Amit Sharma">`; }
   cap.textContent = cat === "reel" ? (D.settings.showreel.title || "") : `${i+1} / ${list.length}`;
   $("lb-prev").hidden = $("lb-next").hidden = cat === "reel";

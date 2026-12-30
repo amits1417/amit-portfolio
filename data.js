@@ -161,3 +161,9 @@ window.DEFAULT_DATA = {
     ],
     education: "B.E. Mechanical Engineering · C.K. Pithawala College, Surat (GTU) · 2015"
 };
+
+// Small covers and silent clips for videos added in the admin as a plain link, by video link
+window.PREVIEWS = {
+  "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/animation%20video.mp4": {pv:"assets/videos/animation-video-pv.mp4", poster:"assets/videos/animation-video.jpg"},
+  "https://pub-069db4deb1444820b524ff7460ae854f.r2.dev/portfolio/maglav.mp4": {pv:"assets/videos/maglev-pv.mp4", poster:"assets/videos/maglev.jpg"}
+};
