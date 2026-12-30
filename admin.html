@@ -77,6 +77,7 @@ main{padding:18px 0 80px}
 .th .no{position:absolute;left:6px;top:6px;font-size:11px;font-weight:700;background:rgba(0,0,0,.65);color:#fff;padding:2px 7px;border-radius:6px}
 .th .ai-tag{position:absolute;right:6px;top:6px;font-size:10px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:5px;color:#fff;background:linear-gradient(90deg,var(--ai1),var(--ai2))}
 .th .new{position:absolute;left:6px;bottom:6px;font-size:10.5px;font-weight:700;background:var(--warn);color:#000;padding:2px 7px;border-radius:5px}
+.vn{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;min-height:40px;padding:8px 10px;text-overflow:ellipsis}
 .ctl{display:flex;gap:4px;padding:6px;flex-wrap:wrap}
 .ic{min-width:38px;height:36px;border-radius:9px;display:inline-grid;place-items:center;border:1px solid var(--line);font-size:12.5px;font-weight:700;padding:0 8px;color:var(--muted)}
 .ic svg{width:16px;height:16px}
@@ -313,10 +314,11 @@ function listView(cat){
       <button class="btn pri" data-act="add-link">Add</button>
       ${isG ? `<label class="btn">Upload images<input id="upload" type="file" accept="image/*" multiple hidden></label>` : ""}
     </div>
-    <p class="hint">${isG ? "Images are resized and compressed automatically. " : "New videos go to the front. "}Tap AI to tag a ${isG ? "graphic" : "video"} as AI, the eye to hide it, arrows to reorder${matchMedia("(hover:hover)").matches ? " (or drag)" : ""}.</p>
+    <p class="hint">${isG ? "Images are resized and compressed automatically. " : "New videos go to the front. Write a short name under each video: visitors and Google see it. "}Tap AI to tag a ${isG ? "graphic" : "video"} as AI, the eye to hide it, arrows to reorder${matchMedia("(hover:hover)").matches ? " (or drag)" : ""}.</p>
     <div class="grid ${cat === "shorts" ? "v" : isG ? "g" : ""}" id="grid">${items.map((it,i) => `
       <div class="item${it.hidden ? " hidden-item" : ""}" data-i="${i}" draggable="true">
         <div class="th">${thumb(it, cat)}<span class="no">${i+1}</span>${it.ai ? '<span class="ai-tag">AI</span>' : ""}${it.src?.startsWith("data:") ? '<span class="new">New</span>' : ""}</div>
+        ${isG ? "" : `<input class="vn" value="${esc(it.name || "")}" data-k="${cat}.${i}.name" placeholder="Video name" aria-label="Name of video ${i+1}">`}
         <div class="ctl">
           <button class="ic${it.ai ? " on-ai" : ""}" data-act="ai" data-i="${i}" title="AI tag" aria-pressed="${!!it.ai}">AI</button>
           <button class="ic" data-act="hide" data-i="${i}" title="${it.hidden ? "Show" : "Hide"}">${it.hidden ? I.off : I.eye}</button>
@@ -456,6 +458,9 @@ document.addEventListener("click", e => {
 });
 // drag to reorder (mouse)
 let dragFrom = null;
+// while a name is being typed the card must not start a drag
+document.addEventListener("focusin", e => { if (e.target.classList?.contains("vn")) e.target.closest(".item").draggable = false; });
+document.addEventListener("focusout", e => { if (e.target.classList?.contains("vn")) e.target.closest(".item").draggable = true; });
 document.addEventListener("dragstart", e => { const it = e.target.closest?.(".item"); if (it) { dragFrom = +it.dataset.i; it.classList.add("drag"); } });
 document.addEventListener("dragend", e => { document.querySelectorAll(".item.drag").forEach(x => x.classList.remove("drag")); });
 document.addEventListener("dragover", e => { if (dragFrom !== null && e.target.closest(".item")) e.preventDefault(); });

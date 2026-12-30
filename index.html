@@ -179,6 +179,11 @@ header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px s
 .xp .org{color:var(--muted);font-size:13.5px}
 .xp time{color:var(--faint);font-size:12.5px;white-space:nowrap;grid-row:1;grid-column:2;font-variant-numeric:tabular-nums}
 .now{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:5px;background:color-mix(in srgb,#ff453a 16%,transparent);color:var(--ok);margin-left:6px;vertical-align:2px}
+/* video names: on the card under the mouse, and in the viewer */
+.nm{position:absolute;inset:auto 0 0;padding:46px 12px 40px;background:linear-gradient(transparent,rgba(5,6,8,.88) 60%);color:#fff;font-size:14px;line-height:1.3;font-weight:600;text-align:left;opacity:0;transition:opacity .2s;pointer-events:none}
+.card .ai-tag,.card .badge-play{z-index:1}
+@media(hover:hover){.card:hover .nm,.card:focus-visible .nm{opacity:1}}
+.lb-cap b{display:block;color:#fff;font-size:16px;line-height:1.3;font-weight:600;margin-bottom:3px}
 /* current job: red dot that blinks like a live stream */
 .now{--live:#ff453a;white-space:nowrap;color:var(--live)!important}[data-theme=light] .now{--live:#d92d20}
 .live{display:inline-block;position:relative;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:6px;animation:live 1.2s ease-in-out infinite}
@@ -430,6 +435,9 @@ header{border-bottom:0}
 /* the name: film-poster font */
 .hero h1{font-family:"Bebas Neue","Arial Narrow",sans-serif;font-weight:400;font-stretch:normal;letter-spacing:.005em;text-transform:uppercase;line-height:.92;font-size:clamp(84px,9.75vw,140px)}
 @media(max-width:759px){.hero h1{font-size:clamp(84px,28vw,150px)}}
+@media(max-width:759px){.lb-cap{text-align:left;max-width:calc(100% - 96px)}.lb-cap b{font-size:15px}
+ /* a reel fills the phone, so its name fades after a few seconds and leaves the picture free */
+ .lb-media.v+.lb-cap b{animation:capout .5s 4s forwards}@keyframes capout{to{opacity:0;height:0;margin:0}}}
 /* white text on blue is easy to read */
 .btn-wa,.btn-primary,.bar .go{background:#2563eb}
 
@@ -591,7 +599,7 @@ let shown = 0;
 
 function cardHTML(cat, it, i){
   it = small(it);
-  const alt = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1} by Amit Sharma`;
+  const alt = cat !== "graphics" && it.name ? esc(it.name) : `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1} by Amit Sharma`;
   const k = kind(it.src), ai = it.ai ? '<span class="ai-tag">AI</span>' : "";
   let m;
   if (k.t === "yt") m = `<img src="https://i.ytimg.com/vi/${esc(k.id)}/hqdefault.jpg" alt="${alt}" loading="lazy" decoding="async">`;
@@ -601,8 +609,9 @@ function cardHTML(cat, it, i){
   else m = `<img src="${esc(k.url)}" alt="${alt}" loading="lazy" decoding="async">`;
   const style = cat === "graphics" ? ` style="--ar:1/${+it.r || 1}"` : "";
   const what = `${it.ai ? "AI " : ""}${cat === "graphics" ? "graphic design" : cat === "shorts" ? "reel" : "video"} ${i+1}`;
-  const label = cat === "graphics" ? `Open ${what}` : `Play ${what}`;
-  return `<button class="card" data-cat="${cat}" data-i="${i}"${cat === "graphics" ? ` data-shape="${(+it.r || 1).toFixed(2)}"` : ""} aria-label="${label}"><div class="thumb"${style}>${m}${ai}${cat !== "graphics" ? PLAY : ""}</div></button>`;
+  const name = cat !== "graphics" && it.name ? String(it.name) : "";
+  const label = esc(cat === "graphics" ? `Open ${what}` : `Play ${name ? (it.ai ? "AI " : "") + name : what}`);
+  return `<button class="card" data-cat="${cat}" data-i="${i}"${cat === "graphics" ? ` data-shape="${(+it.r || 1).toFixed(2)}"` : ""} aria-label="${label}"><div class="thumb"${style}>${m}${ai}${name ? `<span class="nm">${esc(name)}</span>` : ""}${cat !== "graphics" ? PLAY : ""}</div></button>`;
 }
 
 function render(data){
@@ -710,10 +719,11 @@ document.addEventListener("visibilitychange", () => document.hidden ? gfxStop() 
 
 // lazy work: uploaded images + muted auto-preview of direct videos (Cloudflare R2 etc.)
 const lb = $("lb");
+// covers load a good way ahead, so they are there before the card is scrolled to
+const covers = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ covers.unobserve(e.target); e.target.poster = e.target.dataset.poster; } }), {rootMargin:"1200px"});
 const near = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   const el = e.target; near.unobserve(el);
-  if (el.dataset.poster) el.poster = el.dataset.poster;
   if (el.dataset.media) mediaUrl(el.dataset.media).then(u => { if (u) el.src = u; });
   else if (el.dataset.src && !el.src){ el.preload = "metadata"; el.src = el.dataset.src; }
 }), {rootMargin:"300px"});
@@ -743,7 +753,7 @@ let ticking = false;
 addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; pick(); }); } }, {passive:true});
 addEventListener("resize", pick);
 function wire(){
-  document.querySelectorAll("img[data-media]:not([data-w]),video.pv:not([data-w])").forEach(el => { el.dataset.w = 1; near.observe(el); });
+  document.querySelectorAll("img[data-media]:not([data-w]),video.pv:not([data-w])").forEach(el => { el.dataset.w = 1; near.observe(el); if (el.dataset.poster) covers.observe(el); });
   pick();
 }
 
@@ -772,7 +782,7 @@ async function openItem(cat, i){
   if (k.t === "yt") lbm.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(k.id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`;
   else if (k.t === "video") lbm.innerHTML = `<video src="${esc(k.url)}"${small(list[i]).poster ? ` poster="${esc(small(list[i]).poster)}"` : ""} controls autoplay playsinline></video>`;
   else { const u = k.t === "media" ? await mediaUrl(k.id) : k.url; lbm.innerHTML = `<img src="${esc(u)}" alt="Graphic design by Amit Sharma">`; }
-  cap.textContent = cat === "reel" ? (D.settings.showreel.title || "") : `${i+1} / ${list.length}`;
+  cap.innerHTML = cat === "reel" ? esc(D.settings.showreel.title || "") : `${cat !== "graphics" && list[i].name ? `<b>${esc(list[i].name)}</b>` : ""}${i+1} / ${list.length}`;
   $("lb-prev").hidden = $("lb-next").hidden = cat === "reel";
   if (!lb.open){ playRow([]); lb.showModal(); }
 }
